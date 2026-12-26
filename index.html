@@ -1,775 +1,1800 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Agentlo AI | أتمتة مبيعاتك بـ AI</title>
-<meta name="description" content="Agentlo AI يؤتمت الردود والمتابعة وإغلاق المبيعات بالذكاء الاصطناعي.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+
+<meta name="description" content="Agentlo AI — موظف مبيعات وحجوزات ذكي يعمل على مدار الساعة. يحوّل محادثاتك على واتساب وإنستغرام وفيسبوك إلى حجوزات مؤكدة ومبيعات حقيقية مع متابعة تلقائية.">
+<title>Agentlo AI | موظفك الذكي الذي يبيع ويحجز ويتابع عنك</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#07060f;--bg2:#0d0b1c;--card:#12101f;--card2:#1a1633;
-  --border:#2a2540;--text:#f4f1ea;--muted:#a9a3bf;
-  --gold:#e6c77a;--gold2:#d4b05c;
-  --gold-grad:linear-gradient(135deg,#f1d98f,#cfa94e);
-  --purple-glow:rgba(112,72,255,.28);
-  --success:#22d38a;--danger:#ff8fa3;
-  color-scheme:light dark;
+:root {
+  --bg: #071522;
+  --panel: #0d2031;
+  --panel2: #10283b;
+  --gold: #a99cff;
+  --gold2: #f7df9a;
+  --purple: #6859ed;
+  --green: #4ade80;
+  --red: #f87171;
+  --text: #f7f8fb;
+  --muted: #a9b7c5;
+  --line: #ffffff17;
+  --max: 1160px;
 }
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{
-  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
-  background:radial-gradient(1200px 600px at 85% -5%,#2a1a55 0,transparent 60%),var(--bg);
-  color:var(--text);line-height:1.8;overflow-x:hidden;font-size:16.5px;
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% -15%, #233650 0, transparent 48%), var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
 }
-.container{max-width:1120px;margin:0 auto;padding:0 22px}
-.brand{color:var(--gold)}
-.center{text-align:center}
-h1,h2{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700;line-height:1.32;letter-spacing:0}
-h1{font-size:clamp(34px,6vw,60px);margin-bottom:18px;font-weight:700;line-height:1.42;text-wrap:balance}
-h2{font-size:clamp(26px,4.5vw,42px);margin-bottom:14px}
-h3{font-weight:700;font-size:19px}
-.eyebrow{
-  display:inline-block;padding:5px 16px;border-radius:99px;
-  background:transparent;border:1px solid #4a4268;color:var(--gold);
-  font-weight:700;font-size:.86rem;margin-bottom:16px;
-}
-.lead{color:var(--muted);font-size:1.08rem;max-width:680px;margin-inline:auto}
-section{padding:76px 0;position:relative}
-section.alt{background:rgba(13,11,28,.65);border-block:1px solid var(--border)}
+a { color: inherit; text-decoration: none; }
+.container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
 
-/* Topbar & Nav */
-.topbar{
-  position:sticky;top:0;width:100%;z-index:1001;padding:8px 12px;
-  background:linear-gradient(90deg,#2a1a55,#4a2f8f,#2a1a55);
-  text-align:center;font-weight:700;font-size:.88rem;color:#f4e6b8;
-  border-bottom:1px solid #4b3f8a;
+/* Header */
+.nav {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
 }
-.topbar b{background:rgba(0,0,0,.3);color:var(--gold);padding:2px 9px;border-radius:6px;margin:0 4px}
-nav{
-  position:sticky;top:38px;width:100%;z-index:1000;
-  background:rgba(7,6,15,.88);backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);padding:12px 0;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
 }
-.nav-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.logo{font-weight:700;font-size:1.35rem;display:flex;align-items:center;gap:8px;color:var(--text)}
-.logo span{color:var(--gold)}
-.logo-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
-.nav-links{display:flex;gap:22px;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem;transition:.2s}
-.nav-links a:hover{color:var(--gold)}
-.menu-toggle{display:none;background:none;border:1px solid #4a4268;border-radius:8px;color:var(--text);font-size:1.35rem;padding:4px 10px;cursor:pointer}
+.brand b { color: var(--gold); }
+.brand img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #a99cff66;
+}
+.navlinks {
+  display: flex;
+  gap: 26px;
+  color: #c4d0dc;
+  font-size: 14px;
+  font-weight: 500;
+}
+.navlinks a:hover { color: var(--gold); }
 
 /* Buttons */
-.btn{
-  padding:14px 30px;border-radius:99px;font-weight:800;text-decoration:none;
-  display:inline-block;transition:.25s;cursor:pointer;border:none;font-family:inherit;font-size:1rem;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, var(--gold2), #c99b3d);
+  color: #111b25;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 8px 30px #dcb75c28;
+  transition: .2s ease;
+  cursor: pointer;
+  border: none;
 }
-.btn-cta{
-  background:var(--gold-grad);color:#1a1405;
-  box-shadow:0 10px 30px rgba(230,199,122,.25);
+.btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.btn.ghost {
+  background: #ffffff08;
+  border: 1px solid #ffffff2b;
+  color: #fff;
+  box-shadow: none;
 }
-.btn-cta:hover{transform:translateY(-2px);background:linear-gradient(135deg,#f7e3a3,#dbb760)}
-.btn-outline{border:1px solid #4a4268;color:var(--text);background:transparent}
-.btn-outline:hover{background:#1b1730;border-color:var(--gold);color:var(--gold)}
+.btn.ghost:hover { border-color: #a99cff88; background: #ffffff10; }
+
 /* Hero */
-header.hero-wrap{
-  padding:74px 0 68px;
-  background:radial-gradient(900px 480px at 80% -10%,var(--purple-glow),transparent 70%),
-             radial-gradient(600px 300px at 10% 30%,rgba(230,199,122,.08),transparent 70%);
+.hero {
+  padding: 84px 0 72px;
+  text-align: center;
+  position: relative;
 }
-.hero{max-width:920px;margin:0 auto;text-align:center}
-.hero .lead{font-size:clamp(1.05rem,2.4vw,1.26rem);margin-bottom:30px}
-.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
-.hero-note{color:var(--muted);font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.hero-note b{color:var(--gold)}
-
-/* Dashboard Preview */
-.dash{
-  margin:42px auto 0;max-width:740px;border:1px solid var(--border);border-radius:20px;
-  background:linear-gradient(180deg,#15122a,#0b0a16);
-  box-shadow:0 30px 80px rgba(112,72,255,.22);overflow:hidden;text-align:right;
+.eyebrow {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  padding: 7px 16px;
+  border: 1px solid #a99cff55;
+  border-radius: 99px;
+  color: var(--gold2);
+  background: #a99cff0d;
+  font-size: 13px;
+  font-weight: 500;
 }
-.dash .bar{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--border);align-items:center}
-.dash .bar i{width:10px;height:10px;border-radius:50%;background:#3a3458}
-.dash .bar span{margin-inline-start:auto;font-size:12.5px;color:var(--muted)}
-.dash .st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px}
-.dash .st div{background:#1a1633;border-radius:12px;padding:12px 6px;text-align:center;font-size:13px;color:var(--muted);border:1px solid #2b2447}
-.dash .st b{display:block;font-size:26px;color:var(--gold);line-height:1.35}
-.dash ul{list-style:none;padding:0 16px 16px;margin:0}
-.dash li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:#120f22;margin-top:8px;font-size:14px;border:1px solid #231e3a}
-.dash em{font-style:normal;font-size:12px;border-radius:99px;padding:2px 11px;background:#2b2350;color:#f1e3b4;white-space:nowrap}
-
-/* Cards & Grids */
-.card{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);
-  border:1px solid var(--border);border-radius:20px;padding:24px;transition:.25s;
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
 }
-.card:hover{border-color:#4b3f8a;transform:translateY(-3px)}
-.card h3::before{content:"";display:block;width:28px;height:2px;background:var(--gold);margin-bottom:10px}
-.card p{color:var(--muted);font-size:.96rem;margin-top:6px}
-
-.pain-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:40px}
-.pain-item{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid var(--border);
-  border-right:3px solid var(--danger);border-radius:16px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start;
+.hero h1 {
+  font-size: clamp(32px, 5.2vw, 58px);
+  line-height: 1.3;
+  max-width: 920px;
+  margin: 22px auto 18px;
+  letter-spacing: 0;
+  font-weight: 700;
 }
-.pain-item .ic{font-size:1.45rem;flex-shrink:0}
-.pain-item p{font-weight:600;color:var(--text)}
-
-.agitate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:40px}
-.agitate-card{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid var(--border);
-  border-radius:20px;padding:28px 22px;text-align:center;
+.gold {
+  background: linear-gradient(90deg, #fff0b9, #d5a842);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.agitate-card .big{font-size:2.6rem;font-weight:900;color:var(--danger);margin-bottom:6px;line-height:1.2}
-.agitate-card h3{margin-bottom:8px}
-.agitate-card p{color:var(--muted);font-size:.95rem}
-/* Loss Calculator */
-.calc{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid #5a4a8a;
-  border-radius:20px;padding:28px;margin:32px auto 0;max-width:650px;text-align:right;
+.hero p {
+  color: #c2ceda;
+  font-size: 18px;
+  max-width: 720px;
+  margin: 0 auto 30px;
+  line-height: 1.8;
 }
-.calc label{display:flex;justify-content:space-between;margin-top:16px;font-weight:600}
-.calc label b{color:var(--gold)}
-.calc input[type=range]{width:100%;accent-color:var(--gold);margin-top:8px;cursor:pointer}
-.out{
-  margin-top:24px;padding:20px;border-radius:14px;
-  background:#1b1630;border:1px solid #5a4a8a;text-align:center;
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
-.out strong{font-size:clamp(28px,6vw,44px);color:var(--gold);display:block;line-height:1.3}
-.note{color:var(--muted);font-size:.86rem;margin-top:12px}
-
-.solution-highlight{
-  background:linear-gradient(135deg,#221a3d,#10101f);border:1px solid #4b3f8a;
-  border-radius:22px;padding:40px 30px;max-width:860px;margin:36px auto 0;text-align:center;
+.hero-logo {
+  width: 196px;
+  height: 196px;
+  object-fit: contain;
+  border-radius: 26px;
+  margin: 38px auto 0;
+  display: block;
+  box-shadow: 0 0 80px #6859ed40;
+  border: 1px solid #a99cff44;
+  background: #071522;
 }
-.solution-highlight h3{font-size:1.5rem;margin-bottom:12px}
-.solution-highlight p{color:#d9d3ec;font-size:1.05rem}
-
-.mech-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
-.mech-step{
-  padding:26px 22px;background:linear-gradient(180deg,#15122a,#0f0d1d);
-  border:1px solid var(--border);border-radius:20px;transition:.25s;
+.trust {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  color: #c4d0dc;
+  font-size: 13px;
 }
-.mech-step:hover{transform:translateY(-4px);border-color:var(--gold)}
-.mech-num{
-  width:46px;height:46px;border-radius:50%;background:var(--gold-grad);
-  display:grid;place-items:center;font-size:1.3rem;font-weight:900;color:#1a1405;margin-bottom:14px;
-}
-.mech-step p{color:var(--muted);font-size:.95rem;margin-top:6px}
-
-.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin-top:42px}
-.feature-card{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid var(--border);
-  border-radius:20px;padding:26px 22px;transition:.25s;
-}
-.feature-card:hover{border-color:#4b3f8a;transform:translateY(-3px)}
-.feature-icon{
-  width:48px;height:48px;border-radius:14px;background:#241f3d;border:1px solid #4a4268;
-  display:grid;place-items:center;font-size:1.4rem;margin-bottom:14px;
-}
-.feature-card p{color:var(--muted);font-size:.95rem;margin-top:6px}
-
-.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:40px}
-.ind-card{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid var(--border);
-  border-radius:16px;padding:20px 14px;text-align:center;transition:.25s;
-}
-.ind-card:hover{transform:translateY(-3px);border-color:var(--gold)}
-.ind-icon{font-size:2rem;margin-bottom:8px;display:flex;justify-content:center;align-items:center}
-.ind-icon svg{width:34px;height:34px;display:block}
-.ind-card h3{font-size:.98rem;font-weight:700}
-
-.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:40px}
-.proof-card{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid var(--border);
-  border-radius:20px;padding:30px 18px;text-align:center;
-}
-.proof-num{font-size:2.6rem;font-weight:900;color:var(--gold);line-height:1.1}
-.proof-label{color:var(--muted);margin-top:8px;font-weight:600}
-
-.comp-table{
-  max-width:820px;margin:40px auto 0;background:linear-gradient(180deg,#15122a,#0f0d1d);
-  border:1px solid var(--border);border-radius:20px;overflow:hidden;
-}
-.comp-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;border-bottom:1px solid var(--border)}
-.comp-row:last-child{border-bottom:none}
-.comp-cell{padding:16px 18px;font-weight:600;display:flex;align-items:center;gap:8px;justify-content:center;text-align:center}
-.comp-head{background:#1c1735;font-weight:800;font-size:.95rem;color:#f1e3b4}
-.comp-head.ours{color:var(--gold)}
-.comp-head.theirs{color:var(--muted)}
-.comp-cell.yes{color:var(--success);background:#1c1735}
-.comp-cell.no{color:var(--danger)}
-.comp-cell.first{justify-content:flex-start;text-align:right}
-/* Quiz Package Selector */
-.qs{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid #4b3f8a;
-  border-radius:20px;padding:24px;margin:28px auto 0;text-align:right;max-width:640px;
-}
-.qs label{display:block;margin-top:12px;font-weight:600}
-.qs select{
-  width:100%;margin-top:6px;padding:12px;border-radius:10px;
-  border:1px solid var(--border);background:var(--bg2);color:var(--text);font:inherit;font-size:15.5px;
-}
-.qr{margin-top:16px;padding:16px;border-radius:12px;background:#1a1633;border:1px solid #4b3f8a}
-.qr .btn{margin-top:12px;font-size:15px;padding:10px 24px}
-
-.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;margin-top:42px;align-items:stretch}
-.price-card{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid var(--border);
-  border-radius:22px;padding:30px 24px;display:flex;flex-direction:column;transition:.25s;position:relative;
-}
-.price-card:hover{transform:translateY(-4px);border-color:#4b3f8a}
-.price-card.featured{
-  border:1px solid var(--gold);background:linear-gradient(180deg,#221a3d,#120f22);
-  box-shadow:0 0 0 1px rgba(230,199,122,.25),0 20px 60px rgba(112,72,255,.22);
-}
-.price-badge{
-  position:absolute;top:-14px;right:50%;transform:translateX(50%);
-  background:var(--gold-grad);color:#1a1405;padding:5px 18px;border-radius:99px;
-  font-weight:800;font-size:.82rem;white-space:nowrap;
-}
-.price-name{font-size:1.3rem;font-weight:800;margin-bottom:4px}
-.price-desc{color:var(--muted);font-size:.9rem;margin-bottom:18px}
-.price-amount{font-size:2.5rem;font-weight:900;line-height:1.1;margin-bottom:4px;color:var(--gold)}
-.price-amount small{font-size:.95rem;color:var(--muted);font-weight:600}
-.price-period{color:var(--muted);font-size:.88rem;margin-bottom:20px}
-.price-features{list-style:none;margin-bottom:24px;flex:1}
-.price-features li{display:flex;gap:10px;margin-bottom:10px;font-size:.94rem}
-.price-features li::before{content:'✓';color:var(--gold);font-weight:900;flex-shrink:0}
-.price-features li.off{color:var(--muted);text-decoration:line-through;opacity:.7}
-.price-features li.off::before{content:'×';color:var(--danger)}
-.price-cta{width:100%;text-align:center}
-
-.risk-box{
-  max-width:820px;margin:34px auto 0;text-align:center;
-  background:linear-gradient(135deg,#221a3d,#10101f);border:1px solid #4b3f8a;
-  border-radius:22px;padding:40px 28px;
-}
-.risk-box .shield{font-size:3.2rem;margin-bottom:12px}
-.risk-box h3{font-size:1.5rem;margin-bottom:10px}
-.risk-box p{color:#d9d3ec;font-size:1.02rem}
-
-.logic-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:40px}
-.logic-box{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid var(--border);
-  border-radius:18px;padding:24px 22px;
-}
-.logic-box .q{font-size:1.1rem;font-weight:800;margin-bottom:8px;color:var(--gold)}
-.logic-box p{color:var(--muted);font-size:.95rem}
-
-.urgency{background:radial-gradient(700px 300px at 50% 0,rgba(112,72,255,.25),transparent 70%);border-block:1px solid var(--border)}
-.countdown{display:flex;gap:12px;justify-content:center;margin:28px 0 22px;flex-wrap:wrap}
-.count-box{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid #4b3f8a;
-  border-radius:16px;padding:16px 20px;min-width:84px;text-align:center;
-}
-.count-num{font-size:2rem;font-weight:900;color:var(--gold);line-height:1.1}
-.count-label{font-size:.82rem;color:var(--muted);margin-top:4px}
-
-.faq-list{max-width:820px;margin:40px auto 0}
-.faq-item{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:1px solid var(--border);
-  border-radius:16px;margin-bottom:12px;overflow:hidden;
-}
-.faq-q{
-  width:100%;padding:18px 22px;background:none;border:none;color:var(--text);
-  font-family:inherit;font-size:1.02rem;font-weight:700;text-align:right;
-  cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;
-}
-.faq-q .plus{font-size:1.4rem;color:var(--gold);transition:.25s;flex-shrink:0}
-.faq-item.active .plus{transform:rotate(45deg)}
-.faq-a{display:grid;grid-template-rows:0fr;overflow:hidden;transition:grid-template-rows .3s ease,padding .25s ease;color:var(--muted);padding:0 22px}
-.faq-a > div{min-height:0}
-.faq-item.active .faq-a{grid-template-rows:1fr;padding:0 22px 18px}
-
-.final-cta{
-  background:radial-gradient(700px 300px at 50% 0,rgba(112,72,255,.3),transparent 70%);
-  text-align:center;padding:90px 0;border-top:1px solid var(--border);
-}
-.final-cta p{color:var(--muted);font-size:1.1rem;margin:14px auto 30px;max-width:640px}
-
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;margin-top:40px}
-.contact-info h3{font-size:1.4rem;margin-bottom:12px}
-.contact-info p{color:var(--muted);margin-bottom:20px}
-.contact-list{list-style:none}
-.contact-list li{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:600}
-.contact-list .ic{
-  width:42px;height:42px;border-radius:12px;background:#1a1633;border:1px solid #4a4268;
-  display:grid;place-items:center;font-size:1.2rem;flex-shrink:0;
-}
-form{display:flex;flex-direction:column;gap:14px}
-label{font-weight:700;font-size:.92rem;margin-bottom:5px;display:block}
-input,textarea,select{
-  width:100%;padding:12px 15px;border-radius:12px;background:var(--card);
-  border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:.98rem;transition:.2s;
-}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,199,122,.15)}
-textarea{resize:vertical;min-height:105px}
-.form-note{color:var(--muted);font-size:.84rem;text-align:center;margin-top:6px}
-
-footer{background:var(--bg2);border-top:1px solid var(--border);padding:42px 0 28px;text-align:center}
-.footer-logo{font-size:1.4rem;font-weight:700;margin-bottom:8px;color:var(--gold)}
-.footer-desc{color:var(--muted);max-width:520px;margin:0 auto 20px;font-size:.95rem}
-.footer-bottom{color:var(--muted);font-size:.88rem;padding-top:18px;border-top:1px solid var(--border)}
-
-.float-wa{
-  position:fixed;bottom:20px;left:20px;background:var(--gold-grad);color:#1a1405;
-  font-weight:800;border-radius:99px;padding:12px 20px;text-decoration:none;z-index:999;
-  box-shadow:0 10px 28px rgba(0,0,0,.45);transition:.25s;font-size:15px;
-}
-.float-wa:hover{transform:translateY(-2px)}
-
-/* Exit Modal */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1100;display:grid;place-items:center;padding:20px}
-.modal[hidden]{display:none!important}
-.mb{
-  background:linear-gradient(180deg,#15122a,#0f0d1d);border:2px solid var(--gold);
-  border-radius:20px;padding:30px 24px;max-width:460px;text-align:center;position:relative;
-}
-.mb .close-x{
-  position:absolute;top:10px;inset-inline-start:14px;background:none;border:0;
-  color:var(--muted);font-size:22px;cursor:pointer;
+.trust span {
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: #ffffff06;
 }
 
-@media(max-width:768px){
-  .nav-links{
-    position:absolute;top:100%;right:0;width:100%;background:var(--bg2);
-    flex-direction:column;padding:18px 22px;gap:12px;border-bottom:1px solid var(--border);display:none;
-  }
-  .nav-links.open{display:flex}
-  .menu-toggle{display:block}
-  nav .btn{display:none}
-  .contact-grid{grid-template-columns:1fr}
-  section{padding:58px 0}
-  header.hero-wrap{padding:52px 0 48px}
-  .comp-row{grid-template-columns:1.3fr 1fr 1fr;font-size:.84rem}
-  .comp-cell{padding:12px 8px}
+/* Sections */
+section { padding: 72px 0; }
+.section-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 40px;
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.kicker {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+.section-head h2 {
+  font-size: clamp(26px, 3.8vw, 40px);
+  line-height: 1.35;
+  margin: 8px 0 12px;
+}
+.section-head p { color: var(--muted); margin: 0; font-size: 16px; }
+.band {
+  background: linear-gradient(120deg, #132b40, #101d32);
+  border-block: 1px solid var(--line);
+}
 
-/* Light mode */
+/* Cards Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.card {
+  background: linear-gradient(145deg, #11283b, #0b1b2a);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  transition: .25s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #a99cff55;
+}
+.icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a99cff22, #6859ed24);
+  color: var(--gold2);
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.card h3 { font-size: 18px; margin: 0 0 8px; font-weight: 700; }
+.card p { color: var(--muted); font-size: 14.5px; margin: 0; line-height: 1.7; }
+
+/* Split / Solution + Interactive-style Mockup */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 42px;
+  align-items: center;
+}
+.split h2 {
+  font-size: clamp(26px, 3.8vw, 38px);
+  line-height: 1.35;
+  margin: 10px 0 14px;
+}
+.split p { color: var(--muted); font-size: 16px; margin-bottom: 18px; }
+.checks {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 26px;
+}
+.checks li {
+  padding: 8px 30px 8px 0;
+  position: relative;
+  color: #dce4ec;
+  font-size: 15px;
+}
+.checks li:before {
+  content: "✓";
+  position: absolute;
+  right: 0;
+  top: 7px;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* Upgraded Sales & Booking Chat Mockup */
+.visual {
+  border-radius: 24px;
+  border: 1px solid #ffffff20;
+  background: radial-gradient(circle at 50% 35%, #6859ed2e, transparent 55%), linear-gradient(145deg, #152f45, #091725);
+  padding: 24px;
+  box-shadow: 0 24px 60px #00000045;
+}
+.mock {
+  width: 100%;
+  border: 1px solid #ffffff22;
+  background: #071522eb;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.mocktop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  background: #0e2234;
+  border-bottom: 1px solid var(--line);
+}
+.mock-agent {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mock-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--purple));
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b1622;
+}
+.mock-agent-info b { display: block; font-size: 13.5px; line-height: 1.2; }
+.mock-agent-info span { font-size: 11px; color: var(--green); }
+.mock-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #a99cff1a;
+  color: var(--gold2);
+  border: 1px solid #a99cff44;
+  font-weight: 600;
+}
+.chat-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bubble {
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 12.8px;
+  line-height: 1.65;
+  max-width: 88%;
+}
+.bubble.client {
+  align-self: flex-start;
+  background: #172e42;
+  color: #e6edf4;
+  border-top-right-radius: 4px;
+}
+.bubble.bot {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #2b2654, #1c2c4d);
+  border: 1px solid #6859ed44;
+  color: #f4f6fa;
+  border-top-left-radius: 4px;
+}
+.slot-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.slot {
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #ffffff0e;
+  border: 1px solid #a99cff55;
+  color: var(--gold2);
+}
+.slot.picked {
+  background: var(--gold);
+  color: #111b25;
+  font-weight: 700;
+  border-color: var(--gold);
+}
+.chat-action-card {
+  margin-top: 4px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: #102a24;
+  border: 1px solid #4ade8044;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.chat-action-card .act-title {
+  color: #86efac;
+  font-weight: 700;
+  display: block;
+}
+.chat-action-card .act-sub {
+  color: #c7e6d4;
+  font-size: 11.2px;
+}
+.act-pill {
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #4ade8022;
+  color: #86efac;
+}
+
+/* Steps */
+.steps {
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.step {
+  position: relative;
+  padding: 22px 68px 22px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #ffffff05;
+}
+.step:before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  right: 20px;
+  top: 22px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #a99cff20;
+  color: var(--gold);
+  font-weight: 700;
+}
+.step h3 { margin: 0 0 6px; font-size: 17px; }
+.step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* Pricing */
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.price-card {
+  background: linear-gradient(160deg, #122b40, #0a1b29);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+}
+.price-card.featured {
+  border-color: #a99cff99;
+  box-shadow: 0 0 42px #a99cff14;
+  transform: translateY(-6px);
+}
+.tag { font-size: 12px; color: var(--gold); font-weight: 700; }
+.price-card h3 { font-size: 24px; margin: 8px 0 6px; }
+.price-card p { color: var(--muted); font-size: 14px; margin-top: 0; }
+.price-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 20px;
+  color: #d9e1e9;
+  font-size: 14px;
+  flex: 1;
+}
+.price-card li {
+  padding: 6px 24px 6px 0;
+  position: relative;
+}
+.price-card li:before {
+  content: "✓";
+  position: absolute;
+  right: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+.note {
+  text-align: center;
+  color: #98a9b8;
+  font-size: 12.5px;
+  margin-top: 18px;
+}
+
+/* Before & After Compare (Fixed: X in red vs Check in green) */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.compare .card { height: 100%; }
+.compare .bad {
+  border-color: #f8717138;
+  background: linear-gradient(145deg, #211622, #111824);
+}
+.compare .bad .icon {
+  color: var(--red);
+  background: #f871711a;
+}
+.compare .bad .compare-list li:before {
+  content: "✕";
+  color: var(--red);
+}
+.compare .good {
+  border-color: #4ade8044;
+  background: linear-gradient(145deg, #102a2a, #0b1c26);
+}
+.compare .good .icon {
+  color: var(--green);
+  background: #4ade801a;
+}
+.compare .good .compare-list li:before {
+  content: "✓";
+  color: var(--green);
+}
+.compare-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.compare-list li {
+  padding: 9px 30px 9px 0;
+  position: relative;
+  color: #dde5ed;
+  font-size: 14.8px;
+  border-bottom: 1px solid #ffffff0c;
+}
+.compare-list li:last-child { border-bottom: none; }
+.compare-list li:before {
+  position: absolute;
+  right: 0;
+  top: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* FAQ */
+.faq { max-width: 820px; margin: auto; }
+.faq details {
+  background: #ffffff06;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 10px 0;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15.5px;
+}
+.faq details p {
+  color: var(--muted);
+  font-size: 14.5px;
+  margin: 10px 0 0;
+}
+
+/* CTA & Footer */
+.cta {
+  padding: 52px 26px;
+  text-align: center;
+  border-radius: 24px;
+  border: 1px solid #a99cff55;
+  background: radial-gradient(ellipse at 50% 0, #6859ed33, transparent 65%), linear-gradient(135deg, #142c40, #0a1a29);
+}
+.cta h2 { font-size: clamp(26px, 3.8vw, 38px); margin: 8px 0 12px; }
+.cta p { color: var(--muted); margin: 0 auto 24px; max-width: 640px; font-size: 16px; }
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  color: #8fa1b2;
+  font-size: 13px;
+}
+.footerinner {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.footer a { margin-left: 16px; }
+.footer a:hover { color: var(--gold); }
+
+@media (max-width: 900px) {
+  .navlinks { display: none; }
+  .grid, .pricing { grid-template-columns: 1fr; }
+  .grid-2, .split, .steps, .compare { grid-template-columns: 1fr; }
+  .price-card.featured { transform: none; }
+}
+@media (max-width: 560px) {
+  .container { width: min(100% - 28px, var(--max)); }
+  .hero { padding: 60px 0 50px; }
+  .hero p { font-size: 16px; }
+  .hero-logo { width: 160px; height: 160px; }
+  section { padding: 54px 0; }
+  .nav { height: 70px; }
+  .brand { font-size: 19px; }
+}
+
+/* Trust & QA Guarantee Grid */
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.trust-card {
+  background: linear-gradient(145deg, #0f2538, #091826);
+  border: 1px solid #a99cff38;
+  border-radius: 18px;
+  padding: 22px;
+}
+.trust-card .t-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green);
+  background: #4ade801a;
+  border: 1px solid #4ade8044;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+.trust-card h3 { margin: 0 0 8px; font-size: 17px; }
+.trust-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+/* Diagnostic Form */
+.diag-wrap {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  text-align: right;
+  background: #071522b8;
+  border: 1px solid #ffffff1f;
+  border-radius: 18px;
+  padding: 24px;
+}
+.pkg-badge {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(74, 222, 128, 0.14);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: var(--text);
+  font-size: 14px;
+}
+.pkg-badge strong { color: var(--green); }
+.pkg-badge button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-size: 13.5px; color: #dce4ec; font-weight: 600; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #ffffff24;
+  background: #0d2031;
+  color: #f7f8fb;
+  font-family: inherit;
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color .2s ease;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+}
+.form-group textarea { min-height: 88px; resize: vertical; }
+.diag-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.diag-note {
+  text-align: center;
+  font-size: 12.5px;
+  color: #98a9b8;
+  margin-top: 10px;
+}
+@media (max-width: 900px) {
+  .trust-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .diag-wrap { padding: 18px; }
+}
+
+/* Conversion-focused proof strip and final close */
+.proof-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:30px auto 0;max-width:980px}
+.proof-item{padding:13px 10px;border:1px solid #ffffff1c;border-radius:13px;background:#ffffff08;text-align:center}
+.proof-item b{display:block;color:var(--gold2);font-size:14px}
+.proof-item span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.offer-panel{margin:26px auto 0;max-width:850px;padding:22px;border:1px solid #a99cff66;border-radius:18px;background:linear-gradient(135deg,#a99cff12,#6859ed12)}
+.offer-panel h3{margin:0 0 8px;font-size:19px}
+.offer-panel p{margin:0;color:#cbd6e1;font-size:14px}
+.offer-points{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.offer-points span{font-size:12px;color:#f5e8c5;border:1px solid #a99cff44;border-radius:99px;padding:5px 11px;background:#a99cff0d}
+.cta .subline{font-size:13px;color:#d8c99f;margin:12px auto 0}
+.footer-coverage{color:#d5dfE8;margin-top:7px}
+.footer-coverage strong{color:var(--gold2)}
+@media(max-width:900px){.proof-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.proof-strip{gap:8px}.proof-item{padding:11px 7px}.offer-panel{padding:18px}}
+
+/* === Auto Light / Dark Mode Support (Follows Phone/System Setting) === */
 @media (prefers-color-scheme: light) {
   :root {
-    color-scheme: light;
-    --bg:#fbfaff; --bg2:#f1eef8; --card:#fff; --card2:#f0ebfa;
-    --border:#e2dced; --text:#282238; --muted:#6f687e;
-    --gold:#9a741e; --gold2:#876317;
-    --gold-grad:linear-gradient(135deg,#f4dfa0,#d5b45f);
-    --purple-glow:rgba(112,72,255,.12); --success:#168653; --danger:#c94d68;
+    --bg: #f6f8fb;
+    --panel: #ffffff;
+    --panel2: #eef2f7;
+    --gold: #8274f5;
+    --gold2: #d49f35;
+    --purple: #6d28d9;
+    --green: #16a34a;
+    --red: #dc2626;
+    --text: #0f172a;
+    --muted: #475569;
+    --line: rgba(15, 23, 42, 0.12);
   }
-  body { background:radial-gradient(1100px 520px at 85% -5%,#eee7ff 0,transparent 62%),var(--bg); color:var(--text); }
-  .topbar { background:linear-gradient(90deg,#eee7ff,#dcd0ff,#eee7ff); color:#35245e; border-color:#d2c5f2; }
-  .topbar b { background:rgba(255,255,255,.72); color:#8a6418; }
-  nav { background:rgba(255,255,255,.92); }
-  section.alt { background:rgba(245,242,251,.9); }
-  .eyebrow { border-color:#d7c99e; }
-  .btn-outline { border-color:#c9bfdf; color:var(--text); }
-  .btn-outline:hover { background:#f0ebfa; }
-  .dash,.card,.pain-item,.agitate-card,.calc,.mech-step,.feature-card,.ind-card,
-  .proof-card,.comp-table,.qs,.price-card,.logic-box,.count-box,.faq-item,.mb {
-    background:linear-gradient(180deg,#fff,#f7f5fb); border-color:var(--border);
-    box-shadow:0 10px 28px rgba(42,30,75,.055);
+  body {
+    background: radial-gradient(ellipse at 50% -15%, #e2e8f0 0, transparent 50%), var(--bg);
+    color: var(--text);
   }
-  .dash .st div { background:#f0edf8; border-color:#e1d9f0; color:var(--muted); }
-  .dash li { background:#f7f5fb; border-color:#e8e2f1; }
-  .dash em { background:#eee8fb; color:#59417f; }
-  .out,.qr { background:#f0ebfa; border-color:#d7c9ed; }
-  .solution-highlight,.risk-box { background:linear-gradient(135deg,#f0eafb,#fff); border-color:#d8c9f0; }
-  .solution-highlight p,.risk-box p { color:#51476a; }
-  .feature-icon,.contact-list .ic { background:#f0ebfa; border-color:#d8ccec; }
-  .comp-head { background:#eee9f8; color:#493b68; }
-  .comp-cell.yes { background:#edf7f1; }
-  .comp-cell.no { background:#fff5f6; }
-  .price-card.featured { background:linear-gradient(180deg,#fff9e9,#f8f3ff); border-color:var(--gold2); }
-  .faq-q { color:var(--text); }
-  input,textarea,select { background:#fff; color:var(--text); border-color:#d9d2e5; }
-  footer { background:#f0edf6; }
-  .urgency,.final-cta { background:radial-gradient(700px 300px at 50% 0,rgba(112,72,255,.10),transparent 70%); }
-  .modal { background:rgba(31,23,48,.45); }
-  .menu-toggle { color:var(--text); border-color:#d3c9e5; }
-  .nav-links { background:#fff; }
+  .navlinks { color: #334155; }
+  .btn {
+    color: #ffffff;
+    background: linear-gradient(120deg, #c9942a, #9e6d12);
+    box-shadow: 0 8px 24px rgba(184, 132, 28, 0.25);
+  }
+  .btn.ghost {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+    color: #0f172a;
+  }
+  .btn.ghost:hover {
+    border-color: var(--gold);
+    background: #fef9ec;
+  }
+  .eyebrow {
+    color: #8a600e;
+    background: rgba(184, 132, 28, 0.08);
+    border-color: rgba(184, 132, 28, 0.35);
+  }
+  .gold {
+    background: linear-gradient(90deg, #9e6d12, #d49f35);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p { color: #334155; }
+  .hero-logo {
+    background: #ffffff;
+    box-shadow: 0 12px 40px rgba(109, 40, 217, 0.15);
+    border-color: rgba(184, 132, 28, 0.35);
+  }
+  .trust { color: #334155; }
+  .trust span {
+    background: #ffffff;
+    border-color: var(--line);
+  }
+  .band {
+    background: linear-gradient(120deg, #edf2f7, #f1f5f9);
+  }
+  .card {
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  }
+  .icon {
+    background: linear-gradient(135deg, rgba(184, 132, 28, 0.14), rgba(109, 40, 217, 0.12));
+    color: #8a600e;
+  }
+  .checks li { color: #1e293b; }
+  .visual {
+    background: radial-gradient(circle at 50% 35%, rgba(109, 40, 217, 0.08), transparent 60%), linear-gradient(145deg, #ffffff, #eef2f7);
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  }
+  .mock {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+  }
+  .mocktop { background: #f1f5f9; }
+  .mock-avatar { color: #ffffff; }
+  .mock-badge {
+    background: rgba(184, 132, 28, 0.12);
+    color: #8a600e;
+    border-color: rgba(184, 132, 28, 0.3);
+  }
+  .bubble.client { background: #f1f5f9; color: #0f172a; }
+  .bubble.bot {
+    background: linear-gradient(135deg, #ede9fe, #e0e7ff);
+    border-color: rgba(109, 40, 217, 0.2);
+    color: #1e1b4b;
+  }
+  .slot {
+    background: #ffffff;
+    color: #8a600e;
+    border-color: rgba(184, 132, 28, 0.45);
+  }
+  .slot.picked {
+    background: var(--gold);
+    color: #ffffff;
+    border-color: var(--gold);
+  }
+  .chat-action-card {
+    background: #f0fdf4;
+    border-color: rgba(22, 163, 74, 0.3);
+  }
+  .chat-action-card .act-title { color: #15803d; }
+  .chat-action-card .act-sub { color: #166534; }
+  .act-pill {
+    background: rgba(22, 163, 74, 0.15);
+    color: #15803d;
+  }
+  .step { background: #ffffff; }
+  .price-card {
+    background: linear-gradient(160deg, #ffffff, #f8fafc);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  }
+  .price-card.featured {
+    border-color: rgba(184, 132, 28, 0.65);
+    box-shadow: 0 12px 36px rgba(184, 132, 28, 0.14);
+  }
+  .price-card ul { color: #334155; }
+  .note { color: #64748b; }
+  .compare .bad {
+    background: linear-gradient(145deg, #fef2f2, #ffffff);
+    border-color: rgba(220, 38, 38, 0.25);
+  }
+  .compare .good {
+    background: linear-gradient(145deg, #f0fdf4, #ffffff);
+    border-color: rgba(22, 163, 74, 0.3);
+  }
+  .compare-list li {
+    color: #1e293b;
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+  }
+  .faq details { background: #ffffff; }
+  .cta {
+    background: radial-gradient(ellipse at 50% 0, rgba(109, 40, 217, 0.08), transparent 65%), linear-gradient(135deg, #ffffff, #eef2f7);
+    border-color: rgba(184, 132, 28, 0.45);
+  }
+  .trust-card {
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    border-color: rgba(184, 132, 28, 0.3);
+  }
+  .trust-card .t-badge {
+    background: rgba(22, 163, 74, 0.1);
+    border-color: rgba(22, 163, 74, 0.3);
+  }
+  .diag-wrap {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+  }
+  .pkg-badge {
+    background: rgba(22, 163, 74, 0.1);
+    border-color: rgba(22, 163, 74, 0.35);
+    color: #0f172a;
+  }
+  .pkg-badge strong { color: #15803d; }
+  .form-group label { color: #1e293b; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: #f8fafc;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.18);
+  }
+  .diag-note { color: #64748b; }
+  .proof-item { background: #ffffff; border-color: var(--line); }
+  .offer-panel {
+    background: linear-gradient(135deg, rgba(184, 132, 28, 0.08), rgba(109, 40, 217, 0.06));
+    border-color: rgba(184, 132, 28, 0.4);
+  }
+  .offer-panel p { color: #334155; }
+  .offer-points span {
+    color: #8a600e;
+    background: rgba(184, 132, 28, 0.1);
+    border-color: rgba(184, 132, 28, 0.3);
+  }
+  .footer { color: #475569; }
+}
+
+/* === Fixed WhatsApp Floating Button === */
+.wa-float {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(120deg, var(--gold2), #c99b3d);
+  color: #111b25;
+  padding: 13px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14.5px;
+  box-shadow: 0 8px 26px #dcb75c55;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  text-decoration: none;
+}
+.wa-float:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 32px #dcb75c77;
+  filter: brightness(1.04);
+}
+.wa-float svg {
+  width: 24px;
+  height: 24px;
+  fill: #111b25;
+  flex-shrink: 0;
+}
+@media (max-width: 560px) {
+  .wa-float {
+    bottom: 16px;
+    left: 16px;
+    padding: 11px 15px;
+    font-size: 13.5px;
+  }
+  .wa-float svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* === Brand menu button === */
+.menu-toggle {
+  width: 46px; height: 44px; padding: 10px;
+  display: inline-flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px;
+  border: 1px solid #a99cff66; border-radius: 12px;
+  background: linear-gradient(120deg, var(--gold2), #c99b3d);
+  cursor: pointer; flex-shrink: 0;
+}
+.menu-toggle span {
+  display: block; width: 21px; height: 2px;
+  border-radius: 3px; background: #111b25;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+.nav { position: relative; }
+@media (min-width: 901px) {
+  .navlinks {
+    display: none; position: absolute; top: calc(100% + 10px);
+    left: 0; z-index: 1000; flex-direction: column; gap: 4px;
+    min-width: 230px; padding: 12px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; box-shadow: 0 14px 35px #0003;
+  }
+  .navlinks.is-open { display: flex; }
+  .navlinks a { padding: 8px 10px; border-radius: 8px; }
+  .navlinks a:hover { background: #a99cff18; }
+}
+@media (max-width: 900px) {
+  .navlinks.is-open {
+    display: flex; position: absolute; top: calc(100% + 1px);
+    right: 0; left: 0; z-index: 1000; flex-direction: column;
+    gap: 4px; padding: 14px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 0 0 14px 14px; box-shadow: 0 14px 35px #0003;
+  }
+  .navlinks.is-open a { padding: 8px 10px; }
+}
+
+/* === Refreshed Agentlo buttons: vivid violet with champagne-gold accents === */
+.btn {
+  background: linear-gradient(118deg, #7657f6 0%, #9475ff 58%, #a78bfa 100%);
+  color: #ffffff;
+  box-shadow: 0 9px 26px rgba(118, 87, 246, .30),
+              inset 0 1px 0 rgba(255,255,255,.22);
+  border: 1px solid rgba(221, 210, 255, .28);
+}
+.btn:hover {
+  filter: brightness(1.08) saturate(1.08);
+  box-shadow: 0 12px 30px rgba(118, 87, 246, .40),
+              inset 0 1px 0 rgba(255,255,255,.25);
+}
+.btn.ghost {
+  background: linear-gradient(135deg, rgba(139, 92, 246, .13), rgba(230, 195, 107, .07));
+  color: var(--text);
+  border: 1px solid rgba(167, 139, 250, .58);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+}
+.btn.ghost:hover {
+  border-color: #a99cff;
+  background: linear-gradient(135deg, rgba(139, 92, 246, .23), rgba(230, 195, 107, .12));
+}
+.wa-float {
+  background: linear-gradient(118deg, #7657f6 0%, #9475ff 60%, #a78bfa 100%);
+  color: #ffffff;
+  border: 1px solid rgba(230, 195, 107, .55);
+  box-shadow: 0 9px 28px rgba(118, 87, 246, .38);
+}
+.wa-float:hover {
+  box-shadow: 0 13px 34px rgba(118, 87, 246, .48);
+}
+.wa-float svg { fill: #ffffff; }
+.menu-toggle {
+  border: 1px solid rgba(230, 195, 107, .65);
+  background: linear-gradient(118deg, #7657f6 0%, #9475ff 100%);
+  box-shadow: 0 6px 18px rgba(118, 87, 246, .25);
+}
+.menu-toggle span { background: #ffffff; }
+
+@media (prefers-color-scheme: light) {
+  .btn {
+    color: #ffffff;
+    background: linear-gradient(115deg, #5146d8 0%, #6859ed 52%, #8274f5 100%);
+    box-shadow: 0 8px 22px rgba(81, 70, 216, .22),
+                inset 0 1px 0 rgba(255,255,255,.24);
+    border: 1px solid rgba(81, 70, 216, .16);
+  }
+  .btn:hover {
+    filter: brightness(1.07) saturate(1.06);
+    box-shadow: 0 11px 26px rgba(81, 70, 216, .29),
+                inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .btn.ghost {
+    color: #37316f;
+    background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 100%);
+    border: 1px solid rgba(104, 89, 237, .30);
+    box-shadow: 0 3px 12px rgba(81, 70, 216, .06);
+  }
+  .btn.ghost:hover {
+    border-color: #c6a34d;
+    background: linear-gradient(135deg, #f5f3ff 0%, #fffaf0 100%);
+  }
+  .wa-float {
+    background: linear-gradient(115deg, #5146d8 0%, #6859ed 55%, #8274f5 100%);
+    color: #ffffff;
+    border: 1px solid rgba(198, 163, 77, .72);
+    box-shadow: 0 8px 24px rgba(81, 70, 216, .27);
+  }
+  .wa-float:hover {
+    box-shadow: 0 12px 30px rgba(81, 70, 216, .34);
+  }
+  .wa-float svg { fill: #ffffff; }
+  .menu-toggle {
+    background: linear-gradient(115deg, #5146d8 0%, #6859ed 100%);
+    border: 1px solid rgba(198, 163, 77, .68);
+    box-shadow: 0 5px 16px rgba(81, 70, 216, .18);
+  }
+  .menu-toggle span { background: #ffffff; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --gold: #5146d8;
+    --gold2: #8274f5;
+    --purple: #6859ed;
+  }
+  .brand b,
+  .navlinks a:hover,
+  .kicker,
+  .section-head .kicker,
+  .tag,
+  .footer a:hover,
+  .footer-coverage strong,
+  .proof-item b {
+    color: #5146d8;
+  }
+  .brand img,
+  .hero-logo,
+  .eyebrow,
+  .card:hover,
+  .price-card.featured,
+  .cta,
+  .trust-card,
+  .offer-panel,
+  .offer-points span {
+    border-color: rgba(81, 70, 216, .28);
+  }
+  .eyebrow {
+    color: #5146d8;
+    background: rgba(81, 70, 216, .07);
+  }
+  .gold {
+    background: linear-gradient(90deg, #5146d8, #8274f5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .icon {
+    background: linear-gradient(135deg, rgba(81, 70, 216, .13), rgba(130, 116, 245, .12));
+    color: #5146d8;
+  }
+  .checks li::before,
+  .slot,
+  .mock-badge {
+    color: #5146d8;
+  }
+  .mock-badge,
+  .offer-points span {
+    background: rgba(81, 70, 216, .08);
+    border-color: rgba(81, 70, 216, .22);
+  }
+  .slot { border-color: rgba(81, 70, 216, .38); }
+  .slot.picked {
+    background: linear-gradient(115deg, #5146d8, #6859ed);
+    color: #ffffff;
+    border-color: #5146d8;
+  }
+  .price-card.featured {
+    box-shadow: 0 12px 36px rgba(81, 70, 216, .12);
+  }
+  .cta {
+    background: radial-gradient(ellipse at 50% 0, rgba(81, 70, 216, .09), transparent 65%), linear-gradient(135deg, #ffffff, #f3f2ff);
+  }
+  .offer-panel {
+    background: linear-gradient(135deg, rgba(81, 70, 216, .08), rgba(130, 116, 245, .06));
+  }
+  .offer-points span { color: #5146d8; }
+  .cta .subline { color: #5146d8; }
+  .hero-logo { box-shadow: 0 12px 40px rgba(81, 70, 216, .14); }
+  .navlinks a:hover { background: rgba(81, 70, 216, .08); }
+  .btn.ghost:hover {
+    border-color: #6859ed;
+    background: linear-gradient(135deg, #f5f3ff, #eeecff);
+  }
+  .wa-float,
+  .menu-toggle {
+    border-color: rgba(81, 70, 216, .35);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gold: #a99cff;
+    --gold2: #8274f5;
+    --purple: #6859ed;
+  }
+  .brand b,
+  .navlinks a:hover,
+  .kicker,
+  .section-head .kicker,
+  .tag,
+  .footer a:hover,
+  .footer-coverage strong,
+  .proof-item b,
+  .gold,
+  .checks li::before,
+  .slot,
+  .mock-badge,
+  .offer-points span,
+  .cta .subline {
+    color: #b8afff;
+  }
+  .gold {
+    background: linear-gradient(90deg, #b8afff, #8274f5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .eyebrow,
+  .mock-badge,
+  .offer-points span {
+    background: rgba(130, 116, 245, .13);
+    border-color: rgba(169, 156, 255, .32);
+  }
+  .icon {
+    background: linear-gradient(135deg, rgba(104, 89, 237, .22), rgba(130, 116, 245, .16));
+    color: #b8afff;
+  }
+  .card:hover,
+  .price-card.featured,
+  .trust-card,
+  .offer-panel,
+  .cta,
+  .hero-logo {
+    border-color: rgba(169, 156, 255, .38);
+  }
+  .price-card.featured {
+    box-shadow: 0 12px 36px rgba(81, 70, 216, .22);
+  }
+  .cta {
+    background: radial-gradient(ellipse at 50% 0, rgba(104, 89, 237, .20), transparent 68%), var(--surface);
+  }
+  .offer-panel {
+    background: linear-gradient(135deg, rgba(104, 89, 237, .18), rgba(130, 116, 245, .10));
+  }
+  .slot { border-color: rgba(169, 156, 255, .42); }
+  .slot.picked {
+    background: linear-gradient(115deg, #5146d8, #6859ed);
+    color: #ffffff;
+    border-color: #8274f5;
+  }
+  .btn {
+    background: linear-gradient(115deg, #5146d8 0%, #6859ed 55%, #8274f5 100%);
+    border-color: rgba(169, 156, 255, .30);
+    box-shadow: 0 8px 22px rgba(81, 70, 216, .28), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .btn.ghost {
+    color: #d8d2ff;
+    background: linear-gradient(135deg, rgba(104, 89, 237, .14), rgba(130, 116, 245, .08));
+    border-color: rgba(169, 156, 255, .38);
+    box-shadow: none;
+  }
+  .btn.ghost:hover {
+    border-color: #a99cff;
+    background: rgba(104, 89, 237, .22);
+  }
+  .wa-float,
+  .menu-toggle {
+    background: linear-gradient(115deg, #5146d8 0%, #6859ed 100%);
+    border-color: rgba(169, 156, 255, .50);
+    box-shadow: 0 8px 24px rgba(81, 70, 216, .30);
+  }
+  .wa-float svg,
+  .menu-toggle span {
+    fill: #ffffff;
+    background-color: #ffffff;
+  }
+  .navlinks a:hover { background: rgba(104, 89, 237, .16); }
 }
 </style>
 </head>
 <body>
-<div class="topbar">🔥 عرض الإطلاق: خصم <b>30%</b> + إعداد مجاني لفترة محدودة</div>
-<nav><div class="container nav-inner">
-  <div class="logo"><span class="logo-dot"></span>Agentlo <span>AI</span></div>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#problem">المشكلة</a></li>
-    <li><a href="#calc">الحاسبة</a></li>
-    <li><a href="#features">المزايا</a></li>
-    <li><a href="#pricing">الباقات</a></li>
-    <li><a href="#faq">الأسئلة</a></li>
-  </ul>
-  <a href="#contact" class="btn btn-cta" style="padding:8px 20px;font-size:.92rem">ابدأ الآن →</a>
-  <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
-</div></nav>
-<header class="hero-wrap"><div class="container hero">
-  <span class="eyebrow">🚀 أتمتة المبيعات بالذكاء الاصطناعي</span>
-  <h1>لا تدع تأخر الرد يكلّفك عملاءك.<br><span class="brand">حوّل المحادثات إلى فرص بيع</span></h1>
-  <p class="lead">يساعدك Agentlo AI على الرد على استفسارات العملاء، ومتابعتهم تلقائيًا، وتنظيم فرص البيع على مدار الساعة، وفق القنوات والإعدادات التي تختارها.</p>
-  <div class="hero-cta">
-    <a href="#contact" class="btn btn-cta">احجز استشارتك المجانية</a>
-    <a href="#calc" class="btn btn-outline">قدّر قيمة الفرص الضائعة</a>
-  </div>
-  <div class="hero-note"><span>✅ إعداد في 3-7 أيام</span><span>•</span><span>✅ <b>بدون عقود</b></span><span>•</span><span>✅ دعم عربي كامل</span></div>
-  <div class="dash" aria-label="مثال لوحة التحكم">
-    <div class="bar"><i></i><i></i><i></i><span>لوحة المحادثات — مثال توضيحي</span></div>
-    <div class="st">
-      <div><b>128</b>استفسار اليوم</div>
-      <div><b>21</b>حجز مؤكد</div>
-      <div><b>4 ث</b>متوسط زمن الرد</div>
+
+<header class="container nav">
+  <a class="brand" href="#top">
+    <img src="images/agentlo-logo-1.jpg" alt="شعار Agentlo AI">
+    <span>Agentlo <b>AI</b></span>
+  </a>
+  <nav class="navlinks" id="mainNav">
+    <a href="#solution">كيف يبيع ويحجز</a>
+    <a href="#capabilities">القدرات</a>
+    <a href="#packages">الباقات</a>
+    <a href="#compare">قبل وبعد</a>
+    <a href="#guarantee">الضمان والجودة</a>
+    <a href="#faq">الأسئلة الشائعة</a>
+  </nav>
+  <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero container">
+    <div class="eyebrow"><i class="dot"></i> موظف مبيعات وحجوزات ذكي — يعمل 24/7</div>
+    <h1>لا تجعل رسائل عملائك تنتظر…<br><span class="gold">حوّل كل محادثة إلى فرصة بيع.</span></h1>
+    <p>من أول استفسار على واتساب أو إنستغرام أو فيسبوك وحتى تأكيد الحجز أو إتمام الطلب — Agentlo AI يقود المحادثة بهدف واضح: تحويل كل عميل مهتم إلى نتيجة ملموسة لنشاطك.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">احصل على خطة مناسبة لنشاطك مجانًا ←</a>
+      <a class="btn ghost" href="https://wa.me/967733558723" target="_blank" rel="noopener">تحدث مع فريقنا</a>
     </div>
-    <ul>
-      <li><span>استفسار عن السعر والتوفر</span><em>عميل جاد</em></li>
-      <li><span>طلب حجز موعد الساعة 6 م</span><em>تم الحجز</em></li>
-      <li><span>سلة متروكة منذ ساعتين</span><em>متابعة تلقائية</em></li>
-      <li><span>رسالة صوتية عن التوصيل</span><em>مقروءة ومُجابة</em></li>
-      <li><span>شكوى تحتاج إنسانًا</span><em>محوّلة للفريق</em></li>
-    </ul>
-  </div>
-</div></header>
-
-<section id="problem" class="alt"><div class="container"><div class="center">
-  <span class="eyebrow">⚠️ هل هذا أنت؟</span>
-  <h2>إذا كنت تعاني من <span class="brand">أي</span> من هذه المشاكل — أنت في المكان الصحيح</h2>
-  <p class="lead">قد تؤدي هذه المشكلات إلى ضياع فرص بيع وتأخر خدمة العملاء، وتختلف آثارها من نشاط إلى آخر.</p>
-</div><div class="pain-list">
-  <div class="pain-item"><div class="ic">😴</div><p>يراسلك عميل ليلاً، فتتأخر في الرد وقد يفقد اهتمامه</p></div>
-  <div class="pain-item"><div class="ic">📵</div><p>تزداد الرسائل ويصعب الرد على الجميع، فتفوتك فرص مهمة</p></div>
-  <div class="pain-item"><div class="ic">💸</div><p>تنفق على الإعلانات، لكن بعض المهتمين لا يتلقون متابعة كافية</p></div>
-  <div class="pain-item"><div class="ic">😵</div><p>تتأخر في متابعة العملاء الذين لم يتخذوا قرار الشراء</p></div>
-  <div class="pain-item"><div class="ic">⏰</div><p>تقضي وقتاً طويلاً في الردود والمتابعات اليدوية</p></div>
-  <div class="pain-item"><div class="ic">📉</div><p>قد يسبقك المنافس إذا كان أسرع في الرد على العملاء</p></div>
-</div></div></section>
-
-<section><div class="container"><div class="center">
-  <span class="eyebrow">🔥 وهذا ما يحدث لو استمرت المشكلة</span>
-  <h2>الخسارة التي <span class="brand">لا تراها</span> — لكنها تحدث كل يوم</h2>
-  <p class="lead">عندما لا يحصل العميل على رد مناسب، قد يتجه إلى خيار آخر؛ لذلك تهم سرعة الاستجابة وجودة المتابعة.</p>
-</div><div class="agitate-grid">
-  <div class="agitate-card"><div class="big">السرعة</div><h3>الرد في الوقت المناسب</h3><p>يساعد الرد السريع على إبقاء العميل مهتماً وتقليل احتمالات انتقاله إلى منافس.</p></div>
-  <div class="agitate-card"><div class="big">المتابعة</div><h3>لا تترك المحادثة معلّقة</h3><p>تساعد المتابعة المنظمة على تذكير المهتمين واستكمال رحلة الشراء.</p></div>
-  <div class="agitate-card"><div class="big">الاهتمام</div><h3>حافظ على فرصك الحالية</h3><p>تنظيم المحادثات والمتابعات يساعدك على خدمة العملاء الحاليين والمهتمين بكفاءة.</p></div>
-</div></div></section>
-
-<section class="alt" id="calc"><div class="container center">
-  <span class="eyebrow">📊 حاسبة الفرص الضائعة</span>
-  <h2>قدّر تكلفة <span class="brand">الفرص الضائعة</span></h2>
-  <p class="lead">حرّك الأرقام لتناسب نشاطك، وانظر الناتج.</p>
-  <div class="calc">
-    <label><span>استفسارات شهريًا</span><b id="v1">300</b></label><input id="i1" type="range" min="20" max="3000" step="10" value="300">
-    <label><span>متوسط قيمة العميل (ر.س)</span><b id="v2">350</b></label><input id="i2" type="range" min="50" max="5000" step="25" value="350">
-    <label><span>نسبة من تضيع منهم بسبب التأخر أو نسيان المتابعة</span><b id="v3">30%</b></label><input id="i3" type="range" min="5" max="70" step="5" value="30">
-    <div class="out">
-      <span>تقدير قيمة الفرص البيعية المحتملة شهريًا (بافتراض إغلاق 20% من العملاء الذين تتم متابعتهم)</span>
-      <strong id="loss">0 ر.س</strong>
-      <span id="rec" style="color:var(--muted);font-size:.95rem"></span>
+    <img class="hero-logo" src="images/agentlo-logo-1.jpg" alt="شعار Agentlo AI">
+    <div class="trust">
+      <span>✦ يحجز المواعيد تلقائيًا</span>
+      <span>✦ يؤهل العملاء ويقترح العرض الأنسب</span>
+      <span>✦ يتابع المهتمين قبل ما يبرد الاهتمام</span>
+      <span>✦ يحوّل الحالات الجاهزة لفريقك</span>
     </div>
-    <p class="note">هذا تقدير توضيحي مبني على افتراض نسبة إغلاق 20%، وليس قياساً لخسارتك الفعلية. عدّل القيم وفق بيانات نشاطك.</p>
+  </section>
+
+  <!-- THE REAL COST -->
+  <section class="band">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">المشكلة الحقيقية</div>
+        <h2>الرسائل التي لا تتحول إلى بيع أو حجز… هي إيرادات ضائعة كل يوم</h2>
+        <p>العميل لا يتركك لأن خدمتك أقل جودة، بل لأن التجربة في الرسائل بطيئة أو غير موجهة لخطوة حجز وشراء واضحة.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">⌛</div>
+          <h3>ضياع العملاء بعد أوقات الدوام</h3>
+          <p>أغلب الاستفسارات تصل مساءً أو في الإجازات؛ وتأخر الرد للصباح يدفع العميل الجاهز للحجز عند منافسك فورًا.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💬</div>
+          <h3>محادثات تتوقف عند «بكم السعر؟»</h3>
+          <p>إرسال السعر فقط بدون فهم حاجة العميل أو عرض أقرب موعد متاح يقتل فرصة البيع داخل المحادثة.</p>
+        </div>
+        <div class="card">
+          <div class="icon">↗</div>
+          <h3>غياب المتابعة مع المهتمين</h3>
+          <p>عملاء كثيرون قالوا «براجع وأرجع لك» ثم ضاعوا وسط زحمة الرسائل دون رسالة تذكير تعيدهم للحجز.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📅</div>
+          <h3>تراكم الحجوزات أو عدم الحضور</h3>
+          <p>الحجز اليدوي وتأكيد المواعيد بالنسخ واللصق يسبب أخطاء وتكرارًا وغياب عملاء لم يصلهم تذكير.</p>
+        </div>
+        <div class="card">
+          <div class="icon">▦</div>
+          <h3>تشتت الرسائل بين المنصات</h3>
+          <p>استقبال الرسائل على واتساب وإنستغرام وفيسبوك في آنٍ واحد يجعل تتبع حالة كل عميل أمرًا مرهقًا.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⚡</div>
+          <h3>استنزاف وقت فريقك في المكرر</h3>
+          <p>ساعات يومية تُهدر في الرد على نفس الأسئلة (الموقع، الأوقات، الأسعار) بدل التركيز على إغلاق الصفقات المهمة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION + HIGH-CONVERTING CHAT MOCKUP -->
+  <section id="solution" class="container">
+    <div class="split">
+      <div>
+        <div class="kicker">الحل من Agentlo AI</div>
+        <h2>ليس ردًا آليًا تقليديًا…<br><span class="gold">بل منظومة بيع وحجز متكاملة داخل المحادثة.</span></h2>
+        <p>يستقبل العميل، يفهم طلبه من خلال أسئلة ذكية، يعرض الخدمة أو الباقة المناسبة، يثبّت الموعد أو يسجّل بيانات الطلب، ويتابع تلقائيًا كل عميل لم يُكمل الخطوة الأخيرة.</p>
+        <ul class="checks">
+          <li><strong>يحجز ويؤكد:</strong> يعرض الأوقات المتاحة ويثبّت الحجز ويرسل رسالة تذكير تلقائية.</li>
+          <li><strong>يبيع ويقنع:</strong> يرشّح الخدمة الأنسب لاحتياج العميل ويعالج الأسئلة والاعتراضات الشائعة.</li>
+          <li><strong>يتابع بذكاء:</strong> يعيد التواصل مع العملاء غير المؤكدين في الوقت المناسب لإعادة إحياء الفرصة.</li>
+          <li><strong>يتكامل مع فريقك:</strong> يصنّف العميل كـ «مهتم / جاهز للشراء / محجوز» ويحوّل الحالات الخاصة لموظفك.</li>
+        </ul>
+        <a class="btn" href="#contact">اطلب سيناريو مخصص لنشاطك</a>
+      </div>
+
+      <div class="visual">
+        <div class="mock">
+          <div class="mocktop">
+            <div class="mock-agent">
+              <div class="mock-avatar">A</div>
+              <div class="mock-agent-info">
+                <b>Agentlo AI</b>
+                <span>● متصل الآن — يبيع ويحجز</span>
+              </div>
+            </div>
+            <span class="mock-badge">واتساب • تلقائي</span>
+          </div>
+          <div class="chat-body">
+            <div class="bubble client">السلام عليكم، أبغى أحجز موعد كشف أسنان مع د. سارة، وهل عندكم عرض تنظيف اليوم؟</div>
+            <div class="bubble bot">وعليكم السلام، حياك الله في العيادة. نعم متوفر عرض التنظيف والكشف الشامل هذا الأسبوع. هذه أقرب المواعيد المتاحة مع د. سارة:
+              <div class="slot-row">
+                <span class="slot picked">الأحد • 5:00 م ✓</span>
+                <span class="slot">الاثنين • 11:00 ص</span>
+                <span class="slot">الاثنين • 7:30 م</span>
+              </div>
+            </div>
+            <div class="bubble client">الأحد 5 مساءً مناسب لي.</div>
+            <div class="bubble bot">ممتاز، تم تسجيل طلبك مبدئيًا. فقط أرسل لي اسمك الكريم ورقم الجوال لتأكيد الموعد وإرسال الموقع.</div>
+            <div class="bubble client">أحمد العلي — 05X XXX XXXX</div>
+            <div class="chat-action-card">
+              <div>
+                <span class="act-title">✓ تم تأكيد حجز الموعد وإرساله للجدول</span>
+                <span class="act-sub">أحمد العلي • كشف وتنظيف • تذكير تلقائي قبل الموعد بساعتين</span>
+              </div>
+              <span class="act-pill">حجز مؤكد</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="band" id="capabilities">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">ماذا يفعل Agentlo AI فعليًا؟</div>
+        <h2>ثلاث وظائف تصنع الفرق المباشر في مبيعاتك</h2>
+        <p>كل ميزة مصممة لنتيجة واضحة: حجز مؤكد، طلب مكتمل، أو عميل تتم متابعته حتى الشراء.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">📅</div>
+          <h3>أتمتة الحجوزات والمواعيد</h3>
+          <p>استقبال طلبات الحجز، عرض الأوقات المتاحة، تسجيل بيانات العميل، وإرسال تأكيد وتذكير قبل الموعد لتقليل عدم الحضور.</p>
+        </div>
+        <div class="card">
+          <div class="icon">💼</div>
+          <h3>تأهيل العملاء وإتمام البيع</h3>
+          <p>طرح أسئلة ذكية لفهم احتياج العميل، عرض الباقة أو المنتج المناسب، وتوجيهه مباشرة لخطوة الطلب أو الدفع أو الفريق المختص.</p>
+        </div>
+        <div class="card">
+          <div class="icon">↻</div>
+          <h3>المتابعة التلقائية الذكية</h3>
+          <p>إعادة تنشيط المحادثات المتوقفة، تذكير العملاء الذين طلبوا السعر ولم يؤكدوا، وطلب التقييم بعد إتمام الخدمة.</p>
+        </div>
+        <div class="card">
+          <div class="icon">☏</div>
+          <h3>واتساب، إنستغرام وفيسبوك</h3>
+          <p>تشغيل المبيعات والحجوزات عبر قنواتك المتصلة من مكان واحد دون تشتت الفريق بين التطبيقات.</p>
+        </div>
+        <div class="card">
+          <div class="icon">▦</div>
+          <h3>صندوق وارد موحّد وتصنيف</h3>
+          <p>رؤية واضحة لحالة كل عميل: جديد، قيد المتابعة، مؤهل للشراء، أو تم الحجز، مع تحويل سلس للموظف البشري عند الحاجة.</p>
+        </div>
+        <div class="card">
+          <div class="icon">◎</div>
+          <h3>ربط مع أدوات عملك</h3>
+          <p>إمكانية ربط النظام بجدول المواعيد أو نظام CRM أو أدوات الحجز بحسب جاهزية حساباتك واجهات الربط المتاحة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="container">
+    <div class="section-head">
+      <div class="kicker">خطوات الإطلاق</div>
+      <h2>من الفكرة إلى موظف يبيع ويحجز عنك</h2>
+      <p>إعداد دقيق مبني على طريقة عملك وأسلوبك، وليس قالبًا جاهزًا مكررًا.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>تحليل رحلة العميل</h3>
+        <p>نحدد أين تضيع فرصك اليوم، وما الأسئلة التي تقود العميل إلى الحجز أو الشراء.</p>
+      </div>
+      <div class="step">
+        <h3>بناء العقل البيعي</h3>
+        <p>نغذّي المساعد بخدماتك، أسعارك المعتمدة، سياساتك، ونبرة علامتك التجارية.</p>
+      </div>
+      <div class="step">
+        <h3>تصميم مسارات الحجز والمتابعة</h3>
+        <p>نبرمج سيناريو الترحيب، التأهيل، تثبيت الموعد، المتابعة التلقائية، والتحويل للفريق.</p>
+      </div>
+      <div class="step">
+        <h3>اختبار وإطلاق خلال 14 يومًا</h3>
+        <p>نفحص الردود وسيناريوهات البيع والحجز والتحويل لموظفك، ثم نطلق النسخة المتفق عليها ونشرح لفريقك طريقة إدارتها. يبدأ احتساب المدة بعد استلام المعلومات والصلاحيات اللازمة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE & AFTER -->
+  <section class="band" id="compare">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">الفرق على أرض الواقع</div>
+        <h2>قبل وبعد تشغيل Agentlo AI</h2>
+        <p>المقارنة الحقيقية ليست في سرعة الرسالة فقط، بل في عدد الفرص التي تتحول إلى نتائج.</p>
+      </div>
+      <div class="compare">
+        <div class="card bad">
+          <div class="icon">✕</div>
+          <h3>من دون Agentlo AI</h3>
+          <ul class="compare-list">
+            <li>تأخر الردود وضياع العملاء الجاهزين بعد أوقات الدوام.</li>
+            <li>ردود يدوية متكررة تقتصر على إرسال السعر بدون توجيه للبيع.</li>
+            <li>رسائل متفرقة بين التطبيقات وصعوبة تتبع من حجز ومن لم يؤكد.</li>
+            <li>توقف المحادثة بعد أول استفسار وغياب المتابعة التلقائية.</li>
+            <li>إرهاق الفريق في مهام متكررة بدل التركيز على إغلاق الصفقات الكبيرة.</li>
+          </ul>
+        </div>
+        <div class="card good">
+          <div class="icon">✓</div>
+          <h3>مع Agentlo AI</h3>
+          <ul class="compare-list">
+            <li>استجابة فورية على مدار الساعة تحافظ على حماس العميل حتى يحجز أو يطلب.</li>
+            <li>محادثات موجهة تطرح الأسئلة الصح وتعرض الخيار الأنسب للشراء.</li>
+            <li>حجوزات وتصنيفات منظمة في مكان واحد مع تذكير تلقائي قبل الموعد.</li>
+            <li>متابعة تلقائية تعيد تنشيط العملاء المهتمين الذين لم يكملوا الطلب.</li>
+            <li>تفرغ فريقك للحالات المهمة وإغلاق المبيعات الأعلى قيمة.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="container" id="packages">
+    <div class="section-head">
+      <div class="kicker">الباقات</div>
+      <h2>ابدأ بالحجم المناسب لنشاطك وتوسّع بثقة</h2>
+      <p>التسعير النهائي يتحدد بعد فهم القنوات، حجم المحادثات، والتكاملات المطلوبة — بدون رسوم مفاجئة.</p>
+    </div>
+    <div class="pricing">
+      <div class="price-card">
+        <span class="tag">بداية ذكية وسريعة</span>
+        <h3>Launch</h3>
+        <p>لتحويل رسائل قناة واحدة إلى استفسارات منظمة وحجوزات أولية.</p>
+        <ul>
+          <li>موظف ذكاء اصطناعي مخصص لنشاطك</li>
+          <li>سيناريو ترحيب وتأهيل وحجز أساسي</li>
+          <li>ربط قناة تواصل واحدة حسب الاتفاق</li>
+          <li>تحويل المحادثة إلى موظف عند الحاجة</li>
+          <li>جلسة تسليم وشرح الاستخدام</li>
+        </ul>
+        <a class="btn ghost" href="#contact" data-pkg="Launch">اطلب باقة Launch</a>
+      </div>
+      <div class="price-card featured">
+        <span class="tag">الأكثر طلبًا لنمو المبيعات</span>
+        <h3>Growth</h3>
+        <p>لإغلاق مبيعات أكثر، ربط قنوات متعددة، وتفعيل المتابعة التلقائية.</p>
+        <ul>
+          <li>كل مزايا باقة Launch</li>
+          <li>ربط قنوات إضافية (واتساب / إنستغرام / فيسبوك)</li>
+          <li>تصنيف العملاء المحتملين (مهتم / مؤهل / محجوز)</li>
+          <li>تدفقات متابعة وتذكير تلقائي بالموعد أو الطلب</li>
+          <li>لوحة متابعة وتقارير حسب النظام</li>
+        </ul>
+        <a class="btn" href="#contact" data-pkg="Growth">اطلب باقة Growth</a>
+      </div>
+      <div class="price-card">
+        <span class="tag">للشركات والعمليات المتقدمة</span>
+        <h3>Scale</h3>
+        <p>حل متكامل للفرق التي تحتاج ربطًا مع الأنظمة وتدفقات بيع متقدمة.</p>
+        <ul>
+          <li>كل مزايا باقة Growth</li>
+          <li>سيناريوهات بيع وحجز متعددة ومتقدمة</li>
+          <li>تكاملات مع CRM أو أنظمة الحجز عند التوفر</li>
+          <li>توزيع المحادثات وصلاحيات للفريق</li>
+          <li>خطة تحسين وتطوير مستمرة بالاتفاق</li>
+        </ul>
+        <a class="btn ghost" href="#contact" data-pkg="Scale">صمّم باقتك الخاصة</a>
+      </div>
+    </div>
+    <div class="note">المزايا والتكاملات الفعلية تعتمد على المنصات المتصلة وصلاحيات واجهات الربط المتاحة.</div>
+  </section>
+
+  <!-- SECTORS -->
+  <section class="band" id="who">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker">قطاعات نستهدفها</div>
+        <h2>أين يحقق Agentlo AI أسرع عائد؟</h2>
+        <p>في أي نشاط يعتمد على المحادثات لإتمام الحجز أو البيع.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="icon">✚</div><h3>العيادات والمراكز الطبية</h3><p>تأكيد الحجوزات، الإجابة عن الخدمات، والتذكير بالمواعيد لتقليل الغياب.</p></div>
+        <div class="card"><div class="icon">🛍</div><h3>المتاجر الإلكترونية</h3><p>مساعدة العميل في اختيار المنتج، متابعة السلات المتروكة، وتأكيد الطلبات.</p></div>
+        <div class="card"><div class="icon">✂</div><h3>الصالونات ومراكز التجميل</h3><p>عرض الباقات والأسعار، تثبيت المواعيد، وإعادة تذكير العميلات بالزيارة.</p></div>
+        <div class="card"><div class="icon">⌂</div><h3>الفنادق والضيافة</h3><p>استقبال استفسارات الغرف والعروض، وتجهيز طلبات الحجز بسرعة.</p></div>
+        <div class="card"><div class="icon">☕</div><h3>المطاعم والمقاهي</h3><p>إرسال المنيو، تنظيم حجوزات الطاولات والطلبات، وطلب تقييم التجربة.</p></div>
+        <div class="card"><div class="icon">▣</div><h3>الشركات ومقدمو الخدمات</h3><p>تأهيل العملاء المحتملين وحجز مكالمات المبيعات فقط مع الجاهزين للشراء.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST & QA GUARANTEE -->
+  <section class="container" id="guarantee">
+    <div class="section-head">
+      <div class="kicker">لماذا تتعامل معنا وأنت مطمئن؟</div>
+      <h2>شفافية كاملة وفحص جودة قبل التسليم</h2>
+      <p>نحن لا نبيعك وعودًا عامة؛ كل مشروع يمر بضوابط واضحة تحفظ وقتك ومالك وبيانات عملائك.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <span class="t-badge">فحص جودة قبل الاعتماد</span>
+        <h3>لا تستلم نظامًا قبل اختباره</h3>
+        <p>نختبر سيناريوهات الأسئلة الشائعة، عرض الخدمات والأسعار المعتمدة، طلب الحجز، رسائل التأكيد، والمتابعة. نراجع الملاحظات ونعالج ما يدخل ضمن نطاق العمل قبل اعتماد التسليم.</p>
+      </div>
+      <div class="trust-card">
+        <span class="t-badge">دفع على مرحلتين</span>
+        <h3>50% للبدء و50% بعد اجتياز الفحص</h3>
+        <p>تبدأ بعد اعتماد نطاق العمل وخطة التنفيذ، ولا تستحق الدفعة الأخيرة إلا بعد إكمال النسخة المتفق عليها، واختبارها، وتسليمك صلاحيات التشغيل وشرحًا عمليًا لفريقك.</p>
+      </div>
+      <div class="trust-card">
+        <span class="t-badge">30 يومًا بعد الإطلاق</span>
+        <h3>لن نتركك وحدك بعد التشغيل</h3>
+        <p>تحصل على متابعة ودعم فني باللغة العربية لمدة 30 يومًا بعد التسليم، لمعالجة الأعطال والملاحظات المرتبطة بالعمل المتفق عليه، ومساعدتك على ضبط التشغيل بثقة.</p>
+      </div>
+    </div>
+    <div class="offer-panel">
+      <h3>عرض الإطلاق المتكامل من Agentlo AI</h3>
+      <p>نجهّز لك موظفًا ذكيًا مبنيًا على نشاطك، ونختبره قبل التسليم، وندرب فريقك على استخدامه — مع دعم عربي ومتابعة لمدة 30 يومًا بعد الإطلاق.</p>
+      <div class="offer-points">
+        <span>✓ إطلاق خلال 14 يومًا</span><span>✓ فحص جودة قبل التسليم</span><span>✓ تدريب عملي للفريق</span><span>✓ متابعة 30 يومًا</span>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:28px">
+      <a class="btn" href="#contact">اطلب خطة تشغيل مجانية لنشاطك ←</a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container" id="faq">
+    <div class="section-head">
+      <div class="kicker">الأسئلة الشائعة</div>
+      <h2>إجابات واضحة ومباشرة</h2>
+    </div>
+    <div class="faq">
+      <details><summary>هل Agentlo AI يكتفي بالردود الجاهزة الثابتة؟</summary><p>لا. يتم تدريبه على خدماتك وسياساتك وأسلوبك البيعي ليفهم سؤال العميل ويقوده نحو الخطوة التالية (حجز أو شراء أو تحويل لموظف).</p></details>
+      <details><summary>هل يستطيع النظام حجز المواعيد وإرسال تذكير تلقائي؟</summary><p>نعم، يمكن إعداد مسار الحجز وتأكيد الموعد وإرسال تذكيرات تلقائية وفق القنوات وأدوات الجدولة المرتبطة بحسابك.</p></details>
+      <details><summary>ماذا لو سأل العميل سؤالًا يحتاج تدخلًا بشريًا؟</summary><p>النظام يتعرف على الحالات الخاصة أو التي تتطلب موافقة، ويحوّل المحادثة فورًا لفريقك مع ملخص واضح لاهتمام العميل.</p></details>
+      <details><summary>هل يمكن ربط واتساب وإنستغرام وفيسبوك معًا؟</summary><p>نعم، حسب نوع الحساب وصلاحيات الربط المتاحة عبر مزود التكامل. نؤكد لك القنوات المتاحة بدقة قبل البدء.</p></details>
+      <details><summary>متى يكون النظام جاهزًا للتشغيل؟</summary><p>نلتزم بتجهيز وإطلاق النسخة المتفق عليها خلال 14 يومًا من استلام معلومات النشاط والصلاحيات اللازمة. وإذا كان هناك تكامل يعتمد على جهة خارجية، نوضح لك أثره وموعده قبل بدء التنفيذ.</p></details>
+      <details><summary>هل أحتاج لتغيير رقمي أو أدواتي الحالية؟</summary><p>غالبًا لا؛ نبني المسار ليعمل مع قنواتك الحالية وحساباتك المتاحة. وإذا احتجنا ربطًا إضافيًا نوضّحه لك قبل البدء دون أي مفاجآت.</p></details>
+      <details><summary>ماذا يشمل الدعم بعد الإطلاق؟</summary><p>يشمل 30 يومًا من المتابعة والدعم الفني باللغة العربية بعد التسليم، لمعالجة الأعطال والملاحظات المتعلقة بالنطاق المتفق عليه، ومساعدتك في فهم التشغيل وضبط الإعدادات الأساسية. وأي تطوير جديد أو إضافة خارج النطاق نناقشها معك بوضوح قبل تنفيذها.</p></details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA WITH FAST ONE-TAP DIAGNOSTIC FORM -->
+  <section class="container" id="contact">
+    <div class="cta">
+      <div class="kicker">خطوتك الأولى نحو محادثات تتحول إلى مبيعات</div>
+      <h2>دعنا نرتّب لك موظفًا ذكيًا يستقبل عملاءك ويقودهم إلى الخطوة التالية</h2>
+      <p>اختر إجاباتك في أقل من 30 ثانية، وسنجهّز لك رسالة تشخيص ترسلها مباشرة إلى واتساب لتستلم الحل والباقة والسعر المناسب لنشاطك.</p>
+
+      <div class="diag-wrap">
+        <form id="diagForm">
+          <input type="hidden" id="dPkg" value="">
+
+          <div id="selectedPkgBadge" class="pkg-badge">
+            <span>الباقة المختارة: <strong id="selectedPkgText"></strong></span>
+            <button type="button" id="clearPkgBtn" aria-label="إلغاء الباقة">×</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="dName">الاسم أو اسم النشاط</label>
+              <input id="dName" type="text" placeholder="مثال: أحمد العلي / عيادة الشفاء" required>
+            </div>
+            <div class="form-group">
+              <label for="dBusiness">نوع النشاط</label>
+              <select id="dBusiness" required>
+                <option value="" selected disabled>اختر النشاط</option>
+                <option value="عيادة / مركز طبي">عيادة / مركز طبي</option>
+                <option value="متجر إلكتروني / تجارة">متجر إلكتروني / تجارة</option>
+                <option value="صالون / مركز تجميل">صالون / مركز تجميل</option>
+                <option value="مطعم / مقهى">مطعم / مقهى</option>
+                <option value="فندق / ضيافة">فندق / ضيافة</option>
+                <option value="شركة خدمات / وكالة">شركة خدمات / وكالة</option>
+                <option value="نشاط آخر">نشاط آخر</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dChannel">القناة الأساسية للرسائل</label>
+              <select id="dChannel" required>
+                <option value="" selected disabled>اختر القناة</option>
+                <option value="واتساب">واتساب</option>
+                <option value="إنستغرام">إنستغرام</option>
+                <option value="فيسبوك / ماسنجر">فيسبوك / ماسنجر</option>
+                <option value="أكثر من قناة">أكثر من قناة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dVolume">حجم الرسائل اليومي التقريبي</label>
+              <select id="dVolume" required>
+                <option value="" selected disabled>اختر الحجم</option>
+                <option value="أقل من 30 رسالة/يوم">أقل من 30 رسالة/يوم</option>
+                <option value="30 إلى 150 رسالة/يوم">30 إلى 150 رسالة/يوم</option>
+                <option value="أكثر من 150 رسالة/يوم">أكثر من 150 رسالة/يوم</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="dProblem">ما أكثر مشكلة تضيع عليك عملاء اليوم؟</label>
+              <select id="dProblem" required>
+                <option value="" selected disabled>اختر المشكلة الأبرز</option>
+                <option value="تأخر الرد خارج أوقات الدوام">تأخر الرد خارج أوقات الدوام</option>
+                <option value="توقف العملاء عند السؤال عن السعر">توقف العملاء عند السؤال عن السعر</option>
+                <option value="فوضى الحجوزات وتأكيد الطلبات">فوضى الحجوزات وتأكيد الطلبات</option>
+                <option value="ضعف المتابعة بعد أول تواصل">ضعف المتابعة بعد أول تواصل</option>
+                <option value="تشتت الرسائل بين المنصات">تشتت الرسائل بين المنصات</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="dNote">تفصيل إضافي (اختياري)</label>
+              <input id="dNote" type="text" placeholder="مثال: نحتاج ربط حجز المواعيد أو الأسعار">
+            </div>
+          </div>
+
+          <div class="diag-actions">
+            <button type="submit" class="btn">أرسل تشخيصي واستلم الحل والباقة عبر واتساب ←</button>
+            <a class="btn ghost" href="mailto:hello@agentlo.ai">أفضّل التواصل عبر البريد</a>
+          </div>
+          <div class="diag-note">سيُفتح واتساب برسالة جاهزة على رقمنا — أنت من يضغط إرسال ولا يتم تخزين بياناتك في قاعدة بيانات خارجية.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footerinner">
+    <div>
+      <b>Agentlo <span class="gold">AI</span></b>
+      <div>موظفك الذكي للمبيعات والحجوزات والمتابعة.</div>
+    </div>
+    <div>
+      <a href="#solution">كيف يعمل</a>
+      <a href="#capabilities">القدرات</a>
+      <a href="#packages">الباقات</a>
+      <a href="#guarantee">ضمان الجودة</a>
+      <a href="#contact">تواصل معنا</a>
+    </div>
+    <div>نسعد بخدمتك، ونسعى للرد على طلبك خلال 24 ساعة. <br>© <span id="year"></span> Agentlo AI — جميع الحقوق محفوظة</div>
   </div>
-  <p style="margin-top:26px"><a class="btn btn-cta" href="#contact">اكتشف فرص التحسين: احجز استشارة مجانية</a></p>
-</div></section>
+</footer>
 
-<section id="solution"><div class="container"><div class="center">
-  <span class="eyebrow">✨ الحل</span>
-  <h2>Agentlo AI = <span class="brand">فريق مبيعات كامل</span> يعمل 24/7</h2>
-  <p class="lead">ليست مجرد أداة للردود؛ بل منظومة تساعد على تنظيم المحادثات، وتأهيل العملاء، ومتابعة فرص البيع.</p>
-</div><div class="solution-highlight">
-  <h3>🎯 هدفنا: <span class="brand">ألا تضيع فرصة بيع بسبب تأخر الرد أو نسيان المتابعة</span></h3>
-  <p>من أول رسالة حتى إتمام الشراء، تساعدك Agentlo AI على تنظيم رحلة العميل ومتابعتها.</p>
-</div></div></section>
-
-<section class="alt"><div class="container"><div class="center"><span class="eyebrow">⚙️ كيف يعمل؟</span><h2>ثلاث خطوات — وتبدأ الأتمتة بالعمل</h2></div><div class="mech-steps">
-  <div class="mech-step"><div class="mech-num">1</div><h3>نفهم نشاطك</h3><p>نعقد جلسة قصيرة لفهم خدماتك وأسعارك واحتياجات عملائك وأسلوب التواصل المناسب لنشاطك.</p></div>
-  <div class="mech-step"><div class="mech-num">2</div><h3>نبني نظامك</h3><p>نجهّز الردود والمتابعات والحجوزات بما يتناسب مع نشاطك وطريقة تواصلك مع العملاء.</p></div>
-  <div class="mech-step"><div class="mech-num">3</div><h3>تشغيل + تحسين</h3><p>نُطلق النظام، ثم نتابع أداءه ونعمل على تحسين الردود وسير العمل وفق النتائج.</p></div>
-</div></div></section>
-<section id="features"><div class="container"><div class="center">
-  <span class="eyebrow">🎁 ماذا تحصل؟</span>
-  <h2>أدوات تساعدك <span class="brand">على إدارة رحلة العميل</span></h2>
-  <p class="lead">مزايا مصممة لتغطي رحلة العميل كاملة من أول تواصل حتى إتمام الشراء.</p>
-</div><div class="features-grid">
-  <div class="feature-card"><div class="feature-icon">💬</div><h3>ردود فورية ذكية</h3><p>يرد على استفسارات العملاء عبر القنوات التي يتم ربطها، وبأسلوب يناسب نشاطك.</p></div>
-  <div class="feature-card"><div class="feature-icon">🔄</div><h3>متابعة تلقائية</h3><p>تذكيرات وعروض ومتابعات للعملاء الذين لم يكملوا عملية الشراء.</p></div>
-  <div class="feature-card"><div class="feature-icon">📅</div><h3>حجز مواعيد آلي</h3><p>يساعد على استقبال طلبات الحجز وتأكيد المواعيد وإرسال التذكيرات، بحسب نظام الحجز المعتمد.</p></div>
-  <div class="feature-card"><div class="feature-icon">📊</div><h3>تنظيم العملاء (CRM)</h3><p>تجميع بيانات العملاء ومحادثاتهم في مكان واحد، لتعرف من يحتاج إلى متابعة ومن أصبح أقرب إلى الشراء.</p></div>
-  <div class="feature-card"><div class="feature-icon">🛒</div><h3>إغلاق المبيعات</h3><p>يساعد على إرسال عروض الأسعار وروابط الدفع، وفق التكاملات المتاحة وإعدادات نشاطك.</p></div>
-  <div class="feature-card"><div class="feature-icon">📈</div><h3>تقارير وإحصائيات</h3><p>لوحة تحكم تساعدك على متابعة المحادثات والمبيعات ومعدلات التحويل.</p></div>
-  <div class="feature-card"><div class="feature-icon">📥</div><h3>صندوق واحد لكل محادثاتك</h3><p>رسائل واتساب وإنستغرام وماسنجر وموقعك في شاشة واحدة، مع تصنيف العملاء وصلاحيات لكل موظف.</p></div>
-  <div class="feature-card"><div class="feature-icon">🎙️</div><h3>يفهم الرسائل الصوتية</h3><p>يمكنه التعامل مع الرسائل الصوتية وتحويل محتواها إلى نص للرد عليها، إذا كانت هذه الميزة مدعومة في القناة المتصلة.</p></div>
-  <div class="feature-card"><div class="feature-icon">🛍️</div><h3>ربط المتاجر واسترجاع السلات</h3><p>يمكن ربط المتاجر المتوافقة مثل سلة وزد وشوبيفاي، وإعداد رسائل متابعة للسلات المتروكة وفق إمكانات التكامل.</p></div>
-  <div class="feature-card"><div class="feature-icon">⭐</div><h3>رد تلقائي على تقييمات جوجل</h3><p>يساعد على إعداد ردود مناسبة على تقييمات العملاء، مع إمكانية مراجعتها قبل النشر بحسب الإعدادات.</p></div>
-  <div class="feature-card"><div class="feature-icon">🎓</div><h3>مكتبة فيديو تعلّمك المنصة</h3><p>شروحات تساعدك أنت وفريقك على استخدام المنصة وإجراء التعديلات الأساسية دون خبرة تقنية متقدمة.</p></div>
-  <div class="feature-card"><div class="feature-icon">🤝</div><h3>تسليم ذكي للفريق</h3><p>عند الحاجة إلى تدخل بشري، تُحوّل المحادثة إلى أحد أفراد الفريق مع ملخص للسياق، بحسب إعدادات النظام.</p></div>
-</div></div></section>
-
-<section class="alt"><div class="container"><div class="center">
-  <span class="eyebrow">🏢 قطاعات نخدمها</span>
-  <h2>حلول <span class="brand">مخصصة</span> لكل نشاط</h2>
-  <p class="lead">لا نقدم حلاً عاماً — بل نُخصّص الأتمتة لطبيعة نشاطك وأسلوب عملائك.</p>
-</div><div class="ind-grid">
-  <div class="ind-card"><div class="ind-icon">🦷</div><h3>عيادات ومراكز طبية</h3></div>
-  <div class="ind-card"><div class="ind-icon">🛍️</div><h3>متاجر إلكترونية</h3></div>
-  <div class="ind-card"><div class="ind-icon">🏢</div><h3>عقارات</h3></div>
-  <div class="ind-card"><div class="ind-icon">💇</div><h3>صالونات وتجميل</h3></div>
-  <div class="ind-card"><div class="ind-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="instagramSectorGradient" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse"><stop stop-color="#FCAF45"/><stop offset=".5" stop-color="#DD2A7B"/><stop offset="1" stop-color="#8134AF"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5.2" stroke="url(#instagramSectorGradient)" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" stroke="url(#instagramSectorGradient)" stroke-width="1.9"/><circle cx="17.5" cy="6.6" r="1.15" fill="#FCAF45"/></svg></div><h3>متاجر إنستغرام</h3></div>
-  <div class="ind-card"><div class="ind-icon">🍽️</div><h3>مطاعم ومقاهٍ</h3></div>
-</div></div></section>
-
-<section><div class="container"><div class="center">
-  <span class="eyebrow">📊 النتائج</span>
-  <h2>مزايا عملية <span class="brand">لنشاطك</span></h2>
-  <p class="lead">تساعد الأتمتة على تحسين الجوانب التالية، وتختلف النتائج بحسب النشاط وطريقة الاستخدام.</p>
-</div><div class="proof-grid">
-  <div class="proof-card"><div class="proof-num">ردود</div><div class="proof-label">استجابة منظمة لاستفسارات العملاء</div></div>
-  <div class="proof-card"><div class="proof-num">متابعة</div><div class="proof-label">تذكير بالفرص والعملاء المهتمين</div></div>
-  <div class="proof-card"><div class="proof-num">تنظيم</div><div class="proof-label">جمع المحادثات وبيانات العملاء</div></div>
-  <div class="proof-card"><div class="proof-num">تقارير</div><div class="proof-label">رؤية أوضح لأداء المحادثات</div></div>
-</div></div></section>
-
-<section class="alt"><div class="container"><div class="center">
-  <span class="eyebrow">⚖️ المقارنة</span>
-  <h2>Agentlo AI vs <span class="brand">الطرق التقليدية</span></h2>
-  <p class="lead">قارن بين الأتمتة وإدارة المحادثات يدويًا.</p>
-</div><div class="comp-table">
-  <div class="comp-row"><div class="comp-cell first comp-head">الميزة</div><div class="comp-cell comp-head ours">✅ Agentlo AI</div><div class="comp-cell comp-head theirs">❌ الطريقة التقليدية</div></div>
-  <div class="comp-row"><div class="comp-cell first">الرد 24/7</div><div class="comp-cell yes">✓</div><div class="comp-cell no">✗</div></div>
-  <div class="comp-row"><div class="comp-cell first">زمن الرد</div><div class="comp-cell yes">استجابة آلية وفق الإعدادات</div><div class="comp-cell no">تعتمد على توفر الموظف</div></div>
-  <div class="comp-row"><div class="comp-cell first">متابعة كل عميل</div><div class="comp-cell yes">✓</div><div class="comp-cell no">✗</div></div>
-  <div class="comp-row"><div class="comp-cell first">حجز مواعيد</div><div class="comp-cell yes">✓</div><div class="comp-cell no">يدوي</div></div>
-  <div class="comp-row"><div class="comp-cell first">تكلفة التوظيف</div><div class="comp-cell yes">تكلفة اشتراك واضحة</div><div class="comp-cell no">تكلفة توظيف وتشغيل</div></div>
-  <div class="comp-row"><div class="comp-cell first">إجازات وأعذار</div><div class="comp-cell yes">متاح على مدار الساعة</div><div class="comp-cell no">بحسب دوام الموظفين</div></div>
-  <div class="comp-row"><div class="comp-cell first">تقارير وإحصائيات</div><div class="comp-cell yes">✓</div><div class="comp-cell no">✗</div></div>
-</div></div></section>
-
-<section id="pricing"><div class="container"><div class="center">
-  <span class="eyebrow">💰 الباقات</span>
-  <h2>اختر الباقة <span class="brand">الأنسب لاحتياجات نشاطك</span></h2>
-  <p class="lead">تشمل جميع الباقات الإعداد والدعم باللغة العربية. راجع تفاصيل الاشتراك ورسوم الخدمات الخارجية قبل التأكيد.</p>
-</div>
-
-<div class="qs">
-  <h3>دعنا نحدد الباقة الأنسب لنشاطك</h3>
-  <label>حجم نشاطك
-    <select id="q1">
-      <option value="s">قناة واحدة واحتياجات تشغيل أساسية</option>
-      <option value="m">عدة قنوات ومتابعة يومية للعملاء</option>
-      <option value="l">عدة فروع أو ضغط رسائل كبير</option>
-    </select>
-  </label>
-  <label>ما أهم ما تريده؟
-    <select id="q2">
-      <option value="a">ردود وأسعار جاهزة بأزرار أو ردود سريعة</option>
-      <option value="b">حجز مواعيد ومتابعة تلقائية وCRM</option>
-      <option value="c">منصات غير محدودة وتكاملات خاصة</option>
-    </select>
-  </label>
-  <div class="qr" id="qr"></div>
-</div>
-
-<div class="pricing-grid">
-  <div class="price-card"><div class="price-name">بداية</div><div class="price-desc">للردود الذكية وإدارة قناة واحدة</div><div class="price-amount">499 <small>ر.س</small></div><div class="price-period">شهريًا — إلغاء في أي وقت</div><ul class="price-features"><li>ردود تلقائية ذكية</li><li>ربط منصة واحدة (واتساب أو إنستغرام)</li><li>حتى 1000 محادثة شهريًا</li><li>متابعة بسيطة للعملاء</li><li>دعم عبر واتساب</li><li class="off">حجز مواعيد آلي</li><li class="off">CRM متقدم</li></ul><a href="#contact" class="btn btn-outline price-cta">اختر البداية</a></div>
-  <div class="price-card featured"><div class="price-badge">🔥 الأكثر طلباً</div><div class="price-name">نمو</div><div class="price-desc">للمتاجر والعيادات والصوالين</div><div class="price-amount">999 <small>ر.س</small></div><div class="price-period">شهريًا — الأفضل قيمة</div><ul class="price-features"><li>كل مزايا باقة البداية</li><li>ربط 3 منصات</li><li>حتى 5000 محادثة شهريًا</li><li>حجز مواعيد آلي</li><li>متابعة تلقائية ذكية</li><li>CRM متكامل</li><li>تقارير أسبوعية</li></ul><a href="#contact" class="btn btn-cta price-cta">ابدأ النمو الآن</a></div>
-  <div class="price-card"><div class="price-name">احترافي</div><div class="price-desc">للشركات متعددة الفروع</div><div class="price-amount">1999 <small>ر.س</small></div><div class="price-period">شهريًا — مخصص بالكامل</div><ul class="price-features"><li>كل مزايا باقة النمو</li><li>منصات غير محدودة</li><li>محادثات غير محدودة</li><li>تخصيص كامل للهوية</li><li>مدير حساب مخصص</li><li>تقارير يومية متقدمة</li><li>API وتكاملات خاصة</li></ul><a href="#contact" class="btn btn-outline price-cta">تواصل مع فريق المبيعات</a></div>
-</div>
-<p class="center" style="color:var(--muted);margin-top:26px;font-size:.95rem">💡 الأسعار بالريال السعودي. قد تُضاف رسوم استخدام من مزوّدي القنوات أو الخدمات الخارجية بحسب الاستهلاك. اسألنا عن تفاصيل عرض الإطلاق.</p>
-</div></section>
-<section class="alt"><div class="container"><div class="center">
-  <span class="eyebrow">🛡️ ضماننا</span>
-  <h2>جرّب الخدمة مع <span class="brand">ضمان استرداد لمدة 14 يوماً</span></h2>
-</div><div class="risk-box">
-  <div class="shield">🛡️</div>
-  <h3>ضمان استرداد لمدة 14 يوماً وفق الشروط المعلنة</h3>
-  <p>يمكنك طلب استرداد المبلغ خلال 14 يوماً من بدء الخدمة وفق شروط الضمان المتفق عليها. يُرجى توضيح شروط الاسترداد وآلية تقديم الطلب قبل الاشتراك.</p>
-</div></div></section>
-
-<section><div class="container"><div class="center">
-  <span class="eyebrow">🤔 أسئلة تدور في بالك</span>
-  <h2>نجيب عن <span class="brand">مخاوفك</span> قبل أن تسأل</h2>
-</div><div class="logic-boxes">
-  <div class="logic-box"><div class="q">"أنا ما أفهم في التقنية"</div><p>لا تحتاج إلى خبرة تقنية متقدمة؛ نساعدك في الإعداد والتشغيل، ونوضح لك طريقة استخدام النظام.</p></div>
-  <div class="logic-box"><div class="q">"هل يغيّر أسلوبي؟"</div><p>نضبط صياغة الردود بما يتناسب مع أسلوب نشاطك، ويمكنك مراجعتها وتعديلها.</p></div>
-  <div class="logic-box"><div class="q">"هل يمكن تكييف النظام مع نشاطي؟"</div><p>نعم، نهيّئ الردود ومسارات المتابعة وفق طبيعة خدماتك وأسئلة عملائك وقنوات التواصل التي تستخدمها.</p></div>
-  <div class="logic-box"><div class="q">"كم يستغرق التشغيل؟"</div><p>غالباً من 3 إلى 7 أيام عمل، بحسب حجم النشاط ومتطلبات الربط. نحدد الجدول المتوقع قبل البدء.</p></div>
-  <div class="logic-box"><div class="q">"وإذا ما نفع؟"</div><p>يتوفر ضمان استرداد لمدة 14 يوماً وفق الشروط التي تُوضح لك قبل الاشتراك.</p></div>
-  <div class="logic-box"><div class="q">"هل بياناتي آمنة؟"</div><p>نستخدم إجراءات لحماية البيانات، وتُعالج المعلومات وفق إعدادات الخدمة وسياسات مزودي القنوات والتكاملات. اطّلع على سياسة الخصوصية قبل مشاركة بيانات حساسة.</p></div>
-</div></div></section>
-
-<section class="urgency"><div class="container center">
-  <span class="eyebrow">⏳ عرض محدود</span>
-  <h2>خصم <span class="brand">30%</span> + إعداد مجاني لفترة الإطلاق</h2>
-  <p class="lead" style="margin:18px auto 26px">تواصل معنا للتأكد من تفاصيل العرض ومدته قبل الاشتراك.</p>
-  <a href="#contact" class="btn btn-cta">استفد من عرض الإطلاق</a>
-</div></section>
-
-<section id="faq" class="alt"><div class="container"><div class="center">
-  <span class="eyebrow">❓ الأسئلة الشائعة</span>
-  <h2>كل ما تريد <span class="brand">معرفته</span></h2>
-</div><div class="faq-list">
-  <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">هل أحتاج خبرة تقنية؟<span class="plus">+</span></button><div class="faq-a"><div><p>لا أبدًا. نحن نتكفل بكل شيء — من الإعداد للتشغيل والمتابعة. أنت فقط تستخدم النظام وتراقب النتائج.</p></div></div></div>
-  <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">على أي منصات تعملون؟<span class="plus">+</span></button><div class="faq-a"><div><p>واتساب، إنستغرام، فيسبوك، والموقع الإلكتروني — ويمكن ربط قنوات أخرى حسب حاجتك.</p></div></div></div>
-  <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">كم يستغرق التشغيل؟<span class="plus">+</span></button><div class="faq-a"><div><p>عادة من 3 إلى 7 أيام عمل — حسب حجم النشاط وتعقيد المتطلبات. نُبلغك بجدول واضح قبل البدء.</p></div></div></div>
-  <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">هل يمكن تخصيص الخدمة حسب طبيعة النشاط؟<span class="plus">+</span></button><div class="faq-a"><div><p>نعم، نضبط الردود ومسارات العمل والتكاملات وفق طبيعة نشاطك واحتياجات فريقك.</p></div></div></div>
-  <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">ماذا يحدث بعد التشغيل؟<span class="plus">+</span></button><div class="faq-a"><div><p>نراقب الأداء ونرسل تقارير دورية ونحسّن الردود والمتابعات باستمرار. لديك مدير حساب في الباقات الأعلى.</p></div></div></div>
-  <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">هل يمكن إلغاء الخدمة؟<span class="plus">+</span></button><div class="faq-a"><div><p>يمكنك إلغاء الاشتراك وفق شروط الباقة ودورة الفوترة الموضحة قبل الدفع.</p></div></div></div>
-  <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">كيف تضمن أن الخدمة ستنفعني؟<span class="plus">+</span></button><div class="faq-a"><div><p>يتوفر ضمان استرداد لمدة 14 يوماً وفق الشروط التي نوضحها لك قبل الاشتراك.</p></div></div></div>
-  <div class="faq-item"><button type="button" class="faq-q" aria-expanded="false">هل تشتغلون على واتساب الرسمي؟<span class="plus">+</span></button><div class="faq-a"><div><p>يمكن ربط WhatsApp Business Platform الرسمي عند استيفاء متطلبات Meta وموافقة الحساب. الالتزام بسياسات المنصة ضروري، ولا يمكن ضمان عدم تقييد الحساب في جميع الحالات.</p></div></div></div>
-</div></div></section>
-
-<section class="final-cta"><div class="container">
-  <span class="eyebrow">🚀 ابدأ اليوم</span>
-  <h2>الاستجابة السريعة تساعدك على <span class="brand">الحفاظ على اهتمام عملائك</span></h2>
-  <p>احجز جلسة استشارية مجانية؛ لنتعرف إلى نشاطك ونقترح حلاً مناسباً لاحتياجاتك، دون التزام.</p>
-  <a href="#contact" class="btn btn-cta" style="font-size:1.08rem;padding:16px 38px">احجز استشارتك المجانية الآن</a>
-</div></section>
-
-<section id="contact" class="alt"><div class="container"><div class="center">
-  <span class="eyebrow">📩 تواصل معنا</span>
-  <h2>أخبرنا عن نشاطك — <span class="brand">ونعود إليك خلال 24 ساعة</span></h2>
-</div><div class="contact-grid">
-  <div class="contact-info">
-    <h3>لنتحدث عن نشاطك 💬</h3>
-    <p>يسعدنا الإجابة عن أسئلتك ومساعدتك على معرفة ما إذا كانت الخدمة مناسبة لنشاطك.</p>
-    <ul class="contact-list">
-      <li><div class="ic">💬</div> التواصل عبر النموذج أو البريد الإلكتروني</li>
-      <li><div class="ic">📧</div> contact@agentlo.ai</li>
-      <li><div class="ic">🕒</div> نسعى للرد خلال 24 ساعة</li>
-      <li><div class="ic">🌍</div> نخدم الأنشطة في مختلف أنحاء العالم العربي</li>
-      <li><div class="ic">🛡️</div> ضمان استرداد 14 يوماً</li>
-    </ul>
-  </div>
-  <form id="contactForm">
-    <div><label for="name">الاسم الكامل</label><input type="text" id="name" required placeholder="اكتب اسمك"></div>
-    <div><label for="phone">رقم الواتساب</label><input type="tel" id="phone" required placeholder="+966xxxxxxxxx" dir="ltr"></div>
-    <div><label for="industry">نوع النشاط</label><select id="industry" required><option value="">اختر القطاع</option><option>عيادة / مركز طبي</option><option>متجر إلكتروني</option><option>عقارات</option><option>صالون / تجميل</option><option>متجر إنستغرام</option><option>مطعم / مقهى</option><option>أخرى</option></select></div>
-    <div><label for="package">الباقة المهتم بها</label><select id="package"><option value="">غير محدد</option><option>بداية - 499 ر.س</option><option>نمو - 999 ر.س</option><option>احترافي - 1999 ر.س</option></select></div>
-    <div><label for="message">أخبرنا عن نشاطك</label><textarea id="message" placeholder="ما الخدمات التي تقدمها؟ وما الذي ترغب في تحسينه في التواصل مع العملاء؟"></textarea></div>
-    <button type="submit" class="btn btn-cta" style="width:100%">أرسل الطلب — واحصل على استشارة مجانية</button>
-    <p class="form-note">🔒 سنستخدم بياناتك للرد على طلبك والتواصل معك بشأن الخدمة.</p>
-  </form>
-</div></div></section>
-
-<footer><div class="container">
-  <div class="footer-logo">Agentlo AI</div>
-  <p class="footer-desc">أتمتة المحادثات ومتابعة العملاء بالذكاء الاصطناعي لمساعدتك على تنظيم العمل وتوفير الوقت.</p>
-  <p class="footer-bottom">© 2026 Agentlo AI. جميع الحقوق محفوظة.</p>
-</div></footer>
-
-<div id="xm" class="modal" hidden>
-  <div class="mb">
-    <button id="xc" class="close-x" aria-label="إغلاق">✕</button>
-    <h2>قبل أن تغادر، احصل على مراجعة أولية مجانية 🎁</h2>
-    <p class="lead" style="margin:0 auto 20px">نقدم لك مراجعة أولية لرحلة تواصل العملاء؛ لتحديد فرص تحسين الردود والمتابعة، دون أي التزام بالاشتراك.</p>
-    <a class="btn btn-cta" href="#contact" id="xmCta">أريد المراجعة المجانية</a>
-  </div>
-</div>
-
-<button type="button" id="floatWaBtn" class="float-wa" aria-label="تواصل معنا" style="border:none;font-family:inherit;cursor:pointer">تواصل مع مستشارنا</button>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-try {
-
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
-
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', e => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.pageYOffset - 108;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+const menuToggle = document.querySelector('.menu-toggle');
+const mainNav = document.getElementById('mainNav');
+menuToggle.addEventListener('click', function () {
+  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-expanded', String(!isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'فتح القائمة' : 'إغلاق القائمة');
+  mainNav.classList.toggle('is-open', !isOpen);
+});
+mainNav.querySelectorAll('a').forEach(function (link) {
+  link.addEventListener('click', function () {
+    mainNav.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'فتح القائمة');
   });
 });
+document.getElementById('year').textContent = new Date().getFullYear();
 
-document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => {
-  const item = q.parentElement, wasOpen = item.classList.contains('active');
-  document.querySelectorAll('.faq-item').forEach(i => {
-    i.classList.remove('active');
-    const btn = i.querySelector('.faq-q');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-  });
-  if (!wasOpen) {
-    item.classList.add('active');
-    q.setAttribute('aria-expanded', 'true');
+// رقم واتساب Agentlo بصيغة دولية.
+const AGENTLO_WHATSAPP = '967733558723';
+const AGENTLO_EMAIL = 'hello@agentlo.ai';
+
+(function () {
+  const form = document.getElementById('diagForm');
+  if (!form) return;
+
+  const pkgInput = document.getElementById('dPkg');
+  const pkgBadge = document.getElementById('selectedPkgBadge');
+  const pkgText = document.getElementById('selectedPkgText');
+  const clearPkgBtn = document.getElementById('clearPkgBtn');
+
+  function setPackage(pkgName) {
+    if (!pkgName) {
+      pkgInput.value = '';
+      pkgBadge.style.display = 'none';
+      pkgText.textContent = '';
+      return;
+    }
+    pkgInput.value = pkgName;
+    pkgText.textContent = pkgName;
+    pkgBadge.style.display = 'flex';
   }
-}));
 
-// Loss Calculator
-const i1 = document.getElementById('i1'), i2 = document.getElementById('i2'), i3 = document.getElementById('i3');
-const v1 = document.getElementById('v1'), v2 = document.getElementById('v2'), v3 = document.getElementById('v3');
-const loss = document.getElementById('loss'), rec = document.getElementById('rec');
-const fmt = n => Math.round(n).toLocaleString('en-US') + ' ر.س';
-function calc() {
-  const a = +i1.value, b = +i2.value, c = +i3.value;
-  v1.textContent = a; v2.textContent = b + ' ر.س'; v3.textContent = c + '%';
-  const l = a * (c / 100) * 0.2 * b;
-  loss.textContent = fmt(l) + ' / شهريًا';
-  rec.textContent = 'إذا أمكن استعادة نصف هذه الفرص: ' + fmt(l / 2) + ' شهريًا، أي ' + fmt(l * 6) + ' سنويًا.';
-}
-[i1, i2, i3].forEach(el => el.addEventListener('input', calc));
-calc();
-
-// 2-Question Package Selector
-const q1 = document.getElementById('q1'), q2 = document.getElementById('q2'), qr = document.getElementById('qr');
-const P = {
-  "بداية": ["499 ر.س", "ردود تلقائية ذكية لمنصة واحدة حتى 1000 محادثة شهريًا — مناسبة للبدء بأتمتة قناة واحدة."],
-  "نمو": ["999 ر.س", "ربط 3 منصات مع حجز مواعيد آلي ومتابعة ذكية وCRM متكامل — الأفضل قيمة للمتاجر والعيادات."],
-  "احترافي": ["1999 ر.س", "منصات ومحادثات غير محدودة مع مدير حساب مخصص وتكاملات API خاصة للشركات متعددة الفروع."]
-};
-function qz() {
-  const a = q1.value, b = q2.value;
-  const p = (a === 'l' || b === 'c') ? 'احترافي' : (a === 'm' || b === 'b') ? 'نمو' : 'بداية';
-  qr.innerHTML = `<b style="color:var(--gold)">الأنسب لك: باقة ${p} (${P[p][0]} شهريًا)</b><br><span style="color:var(--muted)">${P[p][1]}</span><br><a class="btn btn-cta" href="#contact">اختر باقة ${p} الآن</a>`;
-}
-q1.addEventListener('change', qz); q2.addEventListener('change', qz); qz();
-
-// Exit-Intent Modal
-const xm = document.getElementById('xm'); let xs = false;
-function ox() { if (xs) return; xs = true; xm.hidden = false; }
-document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY < 8) ox(); });
-setTimeout(ox, 50000);
-document.getElementById('xc').onclick = () => xm.hidden = true;
-document.getElementById('xmCta').onclick = () => xm.hidden = true;
-xm.onclick = e => { if (e.target === xm) xm.hidden = true; };
-document.addEventListener('keydown', e => { if (e.key === 'Escape') xm.hidden = true; });
-
-// Contact Form
-document.getElementById('contactForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = document.getElementById('name').value.trim(), phone = document.getElementById('phone').value.trim(), industry = document.getElementById('industry').value, pkg = document.getElementById('package').value, message = document.getElementById('message').value.trim();
-  const text = 'مرحبًاً Agentlo AI 👋\n\nالاسم: ' + name + '\nالواتساب: ' + phone + '\nالنشاط: ' + industry + '\nالباقة: ' + (pkg || 'غير محدد') + '\nالتفاصيل: ' + (message || '—');
-  const WHATSAPP_NUMBER = 'YOUR_WHATSAPP_NUMBER';
-  if (WHATSAPP_NUMBER === 'YOUR_WHATSAPP_NUMBER') { alert('لم يتم إرسال الطلب بعد؛ قناة واتساب غير مفعّلة حالياً. يرجى التواصل عبر البريد الإلكتروني contact@agentlo.ai.'); return; }
-  else window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
-});
-
-// Floating CTA Button
-const floatWaBtn = document.getElementById('floatWaBtn');
-if (floatWaBtn) {
-  floatWaBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    const target = document.getElementById('contact');
-    if (target) {
-      const top = target.getBoundingClientRect().top + window.pageYOffset - 108;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
+  document.querySelectorAll('[data-pkg]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const pkg = btn.getAttribute('data-pkg');
+      setPackage(pkg);
+      const contactEl = document.getElementById('contact');
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   });
-}
 
-} catch (err) {
-  console.error('Init error:', err);
-}
-});
+  if (clearPkgBtn) {
+    clearPkgBtn.addEventListener('click', function () { setPackage(''); });
+  }
+
+  function suggestPackage(volume, channel) {
+    if (volume === 'أكثر من 150 رسالة/يوم' || channel === 'أكثر من قناة') {
+      return 'Scale (ترشيح مبدئي)';
+    }
+    if (volume === '30 إلى 150 رسالة/يوم') {
+      return 'Growth (ترشيح مبدئي)';
+    }
+    return 'Launch (ترشيح مبدئي)';
+  }
+
+  // نموذج التشخيص يفتح محادثة واتساب بالبيانات المختارة.
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('dName').value.trim();
+    var biz = document.getElementById('dBusiness').value;
+    var ch = document.getElementById('dChannel').value;
+    var vol = document.getElementById('dVolume').value;
+    var prob = document.getElementById('dProblem').value;
+    var note = document.getElementById('dNote').value.trim();
+    var selectedPkg = pkgInput.value || suggestPackage(vol, ch);
+
+    var lines = [
+      'مرحباً Agentlo AI، هذا تشخيصي السريع وأرغب في الحل والباقة والسعر المناسب:',
+      '• الاسم/النشاط: ' + name,
+      '• نوع النشاط: ' + biz,
+      '• القناة الأساسية: ' + ch,
+      '• حجم الرسائل: ' + vol,
+      '• المشكلة الحالية: ' + prob,
+      '• الباقة: ' + selectedPkg
+    ];
+    if (note) {
+      lines.push('• ملاحظة: ' + note);
+    }
+
+    var url = 'https://wa.me/' + AGENTLO_WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
+    window.open(url, '_blank', 'noopener');
+  });
+})();
 </script>
+
+<a class="wa-float" href="https://wa.me/967733558723" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.352.615 4.648 1.784 6.672L2.667 29.333l6.827-1.789a13.28 13.28 0 0 0 6.51 1.793h.005c7.36 0 13.324-5.973 13.324-13.333 0-3.562-1.387-6.912-3.904-9.431a13.247 13.247 0 0 0-9.425-3.906zm0 24.229h-.004a10.97 10.97 0 0 1-5.595-1.531l-.401-.239-4.161 1.091 1.111-4.057-.262-.417a10.96 10.96 0 0 1-1.681-5.739c0-6.063 4.933-10.996 11-10.996 2.937 0 5.699 1.145 7.775 3.224a10.927 10.927 0 0 1 3.219 7.776c0 6.064-4.935 10.888-11 10.888zm6.032-8.235c-.331-.165-1.955-.965-2.257-1.076-.303-.11-.523-.165-.744.165s-.853 1.076-1.045 1.296c-.193.22-.385.248-.716.083s-1.396-.515-2.659-1.641c-.983-.876-1.647-1.957-1.839-2.288-.193-.331-.02-.509.145-.673.149-.148.331-.385.496-.577.165-.193.22-.331.331-.551.11-.22.055-.413-.028-.577-.083-.165-.744-1.792-1.019-2.453-.268-.644-.541-.557-.744-.567-.193-.01-.413-.012-.633-.012s-.577.083-.88.413c-.303.331-1.156 1.129-1.156 2.755s1.183 3.195 1.348 3.415c.165.22 2.328 3.555 5.64 4.985.788.34 1.403.543 1.882.695.791.251 1.511.216 2.08.131.635-.095 1.955-.799 2.23-1.571.275-.772.275-1.433.193-1.571-.083-.138-.303-.22-.633-.385z"/>
+  </svg>
+  <span>تواصل معنا</span>
+</a>
+
 </body>
 </html>
