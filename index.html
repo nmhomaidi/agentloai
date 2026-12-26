@@ -585,7 +585,7 @@ section { padding: 72px 0; }
   .container { width: min(100% - 28px, var(--max)); }
   .hero { padding: 60px 0 50px; }
   .hero p { font-size: 16px; }
-  .hero-logo { width: 160px; height: 160px; }
+  .hero-logo { width: min(260px, 78vw); height: auto; }
   section { padding: 54px 0; }
   .nav { height: 70px; }
   .brand { font-size: 19px; }
@@ -1239,6 +1239,9 @@ section { padding: 72px 0; }
   box-shadow: none !important;
 }
 .hero-logo {
+  width: min(320px, 82vw);
+  height: auto;
+  max-height: 340px;
   object-fit: contain !important;
   border-radius: 0 !important;
   border: 0 !important;
