@@ -1248,6 +1248,103 @@ section { padding: 72px 0; }
   background: transparent !important;
   box-shadow: none !important;
 }
+
+/* === Hero Stage with Floating Badges === */
+.hero-stage {
+  position: relative;
+  width: min(560px, 100%);
+  margin: 42px auto 12px;
+  padding: 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-stage .hero-logo {
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.float-badge {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(13, 32, 49, 0.82);
+  border: 1px solid rgba(169, 156, 255, 0.45);
+  color: #f7f8fb;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30);
+  animation: heroFloat 4.2s ease-in-out infinite;
+}
+.fb-1 { top: 10%; right: 2%; animation-delay: 0s; }
+.fb-2 { bottom: 20%; right: 0%; animation-delay: 0.9s; }
+.fb-3 { top: 14%; left: 0%; animation-delay: 1.6s; }
+.fb-4 { bottom: 16%; left: 2%; animation-delay: 2.3s; }
+
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@media (prefers-color-scheme: light) {
+  .float-badge {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(81, 70, 216, 0.25);
+    color: #1e1b4b;
+    box-shadow: 0 10px 24px rgba(81, 70, 216, 0.14);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-stage {
+    width: 100%;
+    padding: 34px 6px 38px;
+    margin: 30px auto 6px;
+  }
+  .hero-stage .hero-logo {
+    width: min(240px, 72vw);
+    height: auto;
+  }
+  .float-badge {
+    font-size: 11.8px;
+    padding: 6px 11px;
+  }
+  .fb-1 { top: 2%; right: 2%; }
+  .fb-2 { bottom: 4%; right: 2%; }
+  .fb-3 { top: 2%; left: 2%; }
+  .fb-4 { bottom: 4%; left: 2%; }
+}
+
+/* === Fix WhatsApp Floating Icon in Dark Mode (keep SVG crisp, no white box) === */
+@media (prefers-color-scheme: dark) {
+  .wa-float {
+    position: fixed !important;
+    bottom: 22px !important;
+    left: 22px !important;
+    background: linear-gradient(115deg, #5146d8 0%, #6859ed 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(169, 156, 255, 0.55) !important;
+    box-shadow: 0 10px 28px rgba(81, 70, 216, 0.42) !important;
+  }
+  .wa-float svg {
+    fill: #ffffff !important;
+    background-color: transparent !important;
+  }
+}
+@media (max-width: 560px) {
+  .wa-float {
+    bottom: 16px !important;
+    left: 16px !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1280,12 +1377,12 @@ section { padding: 72px 0; }
       <a class="btn" href="#contact">احصل على خطة مناسبة لنشاطك مجانًا ←</a>
       <a class="btn ghost" href="https://wa.me/967733558723" target="_blank" rel="noopener">تحدث مع فريقنا</a>
     </div>
-    <img class="hero-logo" src="images/agentlo-hero.png" alt="شعار Agentlo AI">
-    <div class="trust">
-      <span>✦ يحجز المواعيد تلقائيًا</span>
-      <span>✦ يؤهل العملاء ويقترح العرض الأنسب</span>
-      <span>✦ يتابع المهتمين قبل ما يبرد الاهتمام</span>
-      <span>✦ يحوّل الحالات الجاهزة لفريقك</span>
+    <div class="hero-stage">
+      <img class="hero-logo" src="images/agentlo-hero.png" alt="شعار Agentlo AI">
+      <span class="float-badge fb-1">✦ حجز فوري</span>
+      <span class="float-badge fb-2">✦ تأهيل ذكي</span>
+      <span class="float-badge fb-3">✦ متابعة لا تنام 24/7</span>
+      <span class="float-badge fb-4">✦ تسليم جاهز</span>
     </div>
   </section>
 
