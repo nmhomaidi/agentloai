@@ -1410,13 +1410,13 @@ section { padding: 72px 0; }
   }
 }
 
-/* Mobile: larger robot with badges brought closer & balanced */
+/* Mobile: badges pulled tighter toward robot with clean edge clearance */
 @media (max-width: 900px) {
   .hero-stage {
-    min-height: 430px;
+    min-height: 410px;
     display: block;
-    padding: 12px 6px 18px;
-    margin: 18px auto 10px;
+    padding: 10px 4px 14px;
+    margin: 16px auto 8px;
     overflow: visible;
   }
   .stage-connectors {
@@ -1426,8 +1426,8 @@ section { padding: 72px 0; }
     display: none !important;
   }
   .robot-aura {
-    width: 265px;
-    height: 265px;
+    width: 270px;
+    height: 270px;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -1436,13 +1436,13 @@ section { padding: 72px 0; }
     position: relative;
     width: min(255px, 64vw) !important;
     max-height: 295px !important;
-    margin: 78px auto !important;
+    margin: 68px auto !important;
     display: block;
   }
   .callout-badge {
     position: absolute !important;
     width: auto !important;
-    max-width: 45vw !important;
+    max-width: 44vw !important;
     gap: 5px !important;
     padding: 5px 8px !important;
     border-radius: 10px !important;
@@ -1459,14 +1459,14 @@ section { padding: 72px 0; }
     width: 9.5px !important;
     height: 9.5px !important;
   }
-  /* Closer orbit around the enlarged robot, still inside stage */
-  .cb-r1 { top: 24px;  right: 12px; left: auto !important; bottom: auto !important; transform: none !important; }
-  .cb-r2 { top: 50%;    right: 2px;  left: auto !important; bottom: auto !important; transform: translateY(-50%) !important; }
-  .cb-r3 { bottom: 24px; right: 12px; left: auto !important; top: auto !important; transform: none !important; }
+  /* Tighter orbit hugging the robot closely */
+  .cb-r1 { top: 44px;  right: 26px; left: auto !important; bottom: auto !important; transform: none !important; }
+  .cb-r2 { top: 50%;    right: 12px; left: auto !important; bottom: auto !important; transform: translateY(-50%) !important; }
+  .cb-r3 { bottom: 44px; right: 26px; left: auto !important; top: auto !important; transform: none !important; }
 
-  .cb-l1 { top: 24px;  left: 12px;  right: auto !important; bottom: auto !important; transform: none !important; }
-  .cb-l2 { top: 50%;    left: 2px;   right: auto !important; bottom: auto !important; transform: translateY(-50%) !important; }
-  .cb-l3 { bottom: 24px; left: 12px;  right: auto !important; top: auto !important; transform: none !important; }
+  .cb-l1 { top: 44px;  left: 26px;  right: auto !important; bottom: auto !important; transform: none !important; }
+  .cb-l2 { top: 50%;    left: 12px;  right: auto !important; bottom: auto !important; transform: translateY(-50%) !important; }
+  .cb-l3 { bottom: 44px; left: 26px;  right: auto !important; top: auto !important; transform: none !important; }
 }
 
 /* === Fix WhatsApp Floating Icon in Dark Mode (keep SVG crisp, no white box) === */
