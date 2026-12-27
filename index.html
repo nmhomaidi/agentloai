@@ -1492,13 +1492,6 @@ section { padding: 72px 0; }
   }
 }
 
-
-/* Interactive industry demo */
-.demo-switcher{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 14px}
-.demo-tab{border:1px solid var(--line);background:#ffffff0b;color:var(--text);border-radius:999px;padding:9px 17px;font:inherit;font-size:13px;cursor:pointer;transition:.2s}
-.demo-tab:hover,.demo-tab.is-active{background:var(--gold);border-color:var(--gold);color:#111b25;font-weight:700}
-.demo-tab:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
-@media(max-width:560px){.demo-switcher{gap:6px}.demo-tab{padding:8px 13px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -1526,7 +1519,7 @@ section { padding: 72px 0; }
   <section class="hero container">
     <div class="eyebrow"><i class="dot"></i> موظف مبيعات وحجوزات ذكي — يعمل 24/7</div>
     <h1>لا تجعل رسائل عملائك تنتظر…<br><span class="gold">حوّل كل محادثة إلى فرصة بيع.</span></h1>
-    <p>من أول استفسار عبر قنواتك المتصلة وحتى تسجيل طلب الحجز أو إتمام الطلب — Agentlo AI يقود المحادثة بهدف واضح: تحويل كل عميل مهتم إلى نتيجة ملموسة لنشاطك.</p>
+    <p>من أول استفسار على واتساب أو إنستغرام أو فيسبوك وحتى تأكيد الحجز أو إتمام الطلب — Agentlo AI يقود المحادثة بهدف واضح: تحويل كل عميل مهتم إلى نتيجة ملموسة لنشاطك.</p>
     <div class="actions">
       <a class="btn" href="#contact">احصل على خطة مناسبة لنشاطك مجانًا ←</a>
       <a class="btn ghost" href="https://wa.me/967733558723" target="_blank" rel="noopener">تحدث مع فريقنا</a>
@@ -1653,23 +1646,17 @@ section { padding: 72px 0; }
       <div>
         <div class="kicker">الحل من Agentlo AI</div>
         <h2>ليس ردًا آليًا تقليديًا…<br><span class="gold">بل منظومة بيع وحجز متكاملة داخل المحادثة.</span></h2>
-        <p>يستقبل العميل، يفهم طلبه من خلال أسئلة ذكية، يعرض الخدمة أو الباقة المناسبة، ويسجّل طلب الحجز أو بيانات الطلب. ويعتمد تأكيد الموعد آليًا على توفر أداة جدولة وتكامل مناسب.</p>
+        <p>يستقبل العميل، يفهم طلبه من خلال أسئلة ذكية، يعرض الخدمة أو الباقة المناسبة، يثبّت الموعد أو يسجّل بيانات الطلب، ويتابع تلقائيًا كل عميل لم يُكمل الخطوة الأخيرة.</p>
         <ul class="checks">
           <li><strong>يحجز ويؤكد:</strong> يعرض الأوقات المتاحة ويثبّت الحجز ويرسل رسالة تذكير تلقائية.</li>
           <li><strong>يبيع ويقنع:</strong> يرشّح الخدمة الأنسب لاحتياج العميل ويعالج الأسئلة والاعتراضات الشائعة.</li>
           <li><strong>يتابع بذكاء:</strong> يعيد التواصل مع العملاء غير المؤكدين في الوقت المناسب لإعادة إحياء الفرصة.</li>
           <li><strong>يتكامل مع فريقك:</strong> يصنّف العميل كـ «مهتم / جاهز للشراء / محجوز» ويحوّل الحالات الخاصة لموظفك.</li>
         </ul>
-        <a class="btn" href="https://wa.me/967733558723?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Agentlo%20AI%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%B3%D9%8A%D9%86%D8%A7%D8%B1%D9%8A%D9%88%20%D9%85%D8%AE%D8%B5%D8%B5%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A." target="_blank" rel="noopener">اطلب سيناريو مخصص لنشاطك</a>
+        <a class="btn" href="#contact">اطلب سيناريو مخصص لنشاطك</a>
       </div>
 
       <div class="visual">
-        <div class="demo-switcher" role="group" aria-label="اختر مثال النشاط">
-          <button type="button" class="demo-tab is-active" data-demo="clinic" aria-pressed="true">عيادة</button>
-          <button type="button" class="demo-tab" data-demo="store" aria-pressed="false">متجر</button>
-          <button type="button" class="demo-tab" data-demo="salon" aria-pressed="false">صالون</button>
-          <button type="button" class="demo-tab" data-demo="restaurant" aria-pressed="false">مطعم</button>
-        </div>
         <div class="mock">
           <div class="mocktop">
             <div class="mock-agent">
@@ -1679,9 +1666,9 @@ section { padding: 72px 0; }
                 <span>● متصل الآن — يبيع ويحجز</span>
               </div>
             </div>
-            <span class="mock-badge" id="demoChannel">واتساب • تلقائي</span>
+            <span class="mock-badge">واتساب • تلقائي</span>
           </div>
-          <div class="chat-body" id="demoChat">
+          <div class="chat-body">
             <div class="bubble client">السلام عليكم، أبغى أحجز موعد كشف أسنان مع د. سارة، وهل عندكم عرض تنظيف اليوم؟</div>
             <div class="bubble bot">وعليكم السلام، حياك الله في العيادة. نعم متوفر عرض التنظيف والكشف الشامل هذا الأسبوع. هذه أقرب المواعيد المتاحة مع د. سارة:
               <div class="slot-row">
@@ -1691,13 +1678,14 @@ section { padding: 72px 0; }
               </div>
             </div>
             <div class="bubble client">الأحد 5 مساءً مناسب لي.</div>
-            <div class="bubble bot">ممتاز، تم تسجيل طلب الحجز مبدئيًا. بعد التحقق من توفر الموعد وربط أداة الجدولة، يتم تأكيده وإرسال التفاصيل.</div>
+            <div class="bubble bot">ممتاز، تم تسجيل طلبك مبدئيًا. فقط أرسل لي اسمك الكريم ورقم الجوال لتأكيد الموعد وإرسال الموقع.</div>
+            <div class="bubble client">أحمد العلي — 05X XXX XXXX</div>
             <div class="chat-action-card">
               <div>
-                <span class="act-title">✓ طلب حجز جاهز للمراجعة</span>
-                <span class="act-sub">كشف وتنظيف • التأكيد النهائي حسب تكامل الجدولة</span>
+                <span class="act-title">✓ تم تأكيد حجز الموعد وإرساله للجدول</span>
+                <span class="act-sub">أحمد العلي • كشف وتنظيف • تذكير تلقائي قبل الموعد بساعتين</span>
               </div>
-              <span class="act-pill">طلب مبدئي</span>
+              <span class="act-pill">حجز مؤكد</span>
             </div>
           </div>
         </div>
@@ -1717,7 +1705,7 @@ section { padding: 72px 0; }
         <div class="card">
           <div class="icon">📅</div>
           <h3>أتمتة الحجوزات والمواعيد</h3>
-          <p>استقبال طلبات الحجز وتسجيل بيانات العميل، مع عرض الأوقات والتأكيد والتذكير عند ربط أداة جدولة مناسبة.</p>
+          <p>استقبال طلبات الحجز، عرض الأوقات المتاحة، تسجيل بيانات العميل، وإرسال تأكيد وتذكير قبل الموعد لتقليل عدم الحضور.</p>
         </div>
         <div class="card">
           <div class="icon">💼</div>
@@ -1829,7 +1817,7 @@ section { padding: 72px 0; }
           <li>تحويل المحادثة إلى موظف عند الحاجة</li>
           <li>جلسة تسليم وشرح الاستخدام</li>
         </ul>
-        <a class="btn ghost" href="https://wa.me/967733558723?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Agentlo%20AI%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A8%D8%A7%D9%82%D8%A9%20Launch%20%D9%84%D9%82%D9%86%D8%A7%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D9%88%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0." target="_blank" rel="noopener">اطلب باقة Launch</a>
+        <a class="btn ghost" href="#contact" data-pkg="Launch">اطلب باقة Launch</a>
       </div>
       <div class="price-card featured">
         <span class="tag">الأكثر طلبًا لنمو المبيعات</span>
@@ -1842,7 +1830,7 @@ section { padding: 72px 0; }
           <li>تدفقات متابعة وتذكير تلقائي بالموعد أو الطلب</li>
           <li>لوحة متابعة وتقارير حسب النظام</li>
         </ul>
-        <a class="btn" href="https://wa.me/967733558723?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Agentlo%20AI%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A8%D8%A7%D9%82%D8%A9%20Growth%20%D9%88%D8%B1%D8%A8%D8%B7%20%D8%A7%D9%84%D9%82%D9%86%D9%88%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%D8%8C%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%84%D9%81%D8%A9%20%D9%88%D9%85%D9%88%D8%B9%D8%AF%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0." target="_blank" rel="noopener">اطلب باقة Growth</a>
+        <a class="btn" href="#contact" data-pkg="Growth">اطلب باقة Growth</a>
       </div>
       <div class="price-card">
         <span class="tag">للشركات والعمليات المتقدمة</span>
@@ -1855,7 +1843,7 @@ section { padding: 72px 0; }
           <li>توزيع المحادثات وصلاحيات للفريق</li>
           <li>خطة تحسين وتطوير مستمرة بالاتفاق</li>
         </ul>
-        <a class="btn ghost" href="https://wa.me/967733558723?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20Agentlo%20AI%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D8%A8%D8%A7%D9%82%D8%A9%20Scale%20%D9%88%D8%A7%D9%84%D8%AA%D9%83%D8%A7%D9%85%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D9%82%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A." target="_blank" rel="noopener">صمّم باقتك الخاصة</a>
+        <a class="btn ghost" href="#contact" data-pkg="Scale">صمّم باقتك الخاصة</a>
       </div>
     </div>
     <div class="note">المزايا والتكاملات الفعلية تعتمد على المنصات المتصلة وصلاحيات واجهات الربط المتاحة.</div>
@@ -1870,11 +1858,11 @@ section { padding: 72px 0; }
         <p>في أي نشاط يعتمد على المحادثات لإتمام الحجز أو البيع.</p>
       </div>
       <div class="grid">
-        <div class="card"><div class="icon">✚</div><h3>العيادات والمراكز الطبية</h3><p>استقبال طلبات المواعيد، الإجابة عن الخدمات، والتذكير عند توفر تكامل الجدولة.</p></div>
+        <div class="card"><div class="icon">✚</div><h3>العيادات والمراكز الطبية</h3><p>تأكيد الحجوزات، الإجابة عن الخدمات، والتذكير بالمواعيد لتقليل الغياب.</p></div>
         <div class="card"><div class="icon">🛍</div><h3>المتاجر الإلكترونية</h3><p>مساعدة العميل في اختيار المنتج، متابعة السلات المتروكة، وتأكيد الطلبات.</p></div>
-        <div class="card"><div class="icon">✂</div><h3>الصالونات ومراكز التجميل</h3><p>عرض الباقات والأسعار، تسجيل طلبات المواعيد، وإعادة تذكير العميلات عند ربط أداة الجدولة.</p></div>
+        <div class="card"><div class="icon">✂</div><h3>الصالونات ومراكز التجميل</h3><p>عرض الباقات والأسعار، تثبيت المواعيد، وإعادة تذكير العميلات بالزيارة.</p></div>
         <div class="card"><div class="icon">⌂</div><h3>الفنادق والضيافة</h3><p>استقبال استفسارات الغرف والعروض، وتجهيز طلبات الحجز بسرعة.</p></div>
-        <div class="card"><div class="icon">☕</div><h3>المطاعم والمقاهي</h3><p>إرسال المنيو، استقبال طلبات الطاولات والطلبات، وطلب تقييم التجربة.</p></div>
+        <div class="card"><div class="icon">☕</div><h3>المطاعم والمقاهي</h3><p>إرسال المنيو، تنظيم حجوزات الطاولات والطلبات، وطلب تقييم التجربة.</p></div>
         <div class="card"><div class="icon">▣</div><h3>الشركات ومقدمو الخدمات</h3><p>تأهيل العملاء المحتملين وحجز مكالمات المبيعات فقط مع الجاهزين للشراء.</p></div>
       </div>
     </div>
@@ -1923,13 +1911,13 @@ section { padding: 72px 0; }
       <h2>إجابات واضحة ومباشرة</h2>
     </div>
     <div class="faq">
-      <details><summary>هل أحتاج خبرة تقنية لاستخدام Agentlo AI؟</summary><p>لا. نجهّز النظام ونسلّمه لك مع شرح عملي لفريقك، وتكون الإدارة اليومية وفق الأدوات المتفق عليها.</p></details>
-      <details><summary>هل يدعم اللغة العربية؟</summary><p>نعم، يمكن إعداد الردود وسيناريوهات المحادثة باللغة العربية وبنبرة تناسب نشاطك.</p></details>
-      <details><summary>هل يرد على العملاء طوال اليوم؟</summary><p>يعمل تلقائيًا على مدار الساعة عبر القنوات المتصلة، مع تحويل الحالات التي تحتاج تدخلًا بشريًا إلى فريقك.</p></details>
-      <details><summary>هل يمكن لموظفيّ متابعة المحادثات والتدخل؟</summary><p>نعم، يمكن تحويل المحادثة للفريق عند الحاجة، وتُحدد آلية المتابعة والصلاحيات بحسب النظام والباقة.</p></details>
-      <details><summary>هل بيانات العملاء آمنة؟</summary><p>نضبط الوصول والصلاحيات وفق الأدوات المستخدمة، ونوضح لك أين تُعالج البيانات وما يلزم من إعدادات قبل الإطلاق. لا نعد بحماية مطلقة خارج حدود المنصات ومزودي الخدمة.</p></details>
-      <details><summary>هل توجد رسوم إضافية غير تكلفة Agentlo AI؟</summary><p>قد تفرض منصات التواصل أو مزودو الربط أو أدوات الحجز رسومًا مستقلة. نوضح أي تكاليف خارجية متوقعة قبل اعتماد نطاق العمل.</p></details>
-      <details><summary>كم يستغرق تجهيز النظام؟</summary><p>المدة المستهدفة 14 يومًا من استلام معلومات النشاط والصلاحيات اللازمة، وقد تتأثر التكاملات المعتمدة على جهات خارجية بوقت إضافي نوضحه قبل البدء.</p></details>
+      <details><summary>هل Agentlo AI يكتفي بالردود الجاهزة الثابتة؟</summary><p>لا. يتم تدريبه على خدماتك وسياساتك وأسلوبك البيعي ليفهم سؤال العميل ويقوده نحو الخطوة التالية (حجز أو شراء أو تحويل لموظف).</p></details>
+      <details><summary>هل يستطيع النظام حجز المواعيد وإرسال تذكير تلقائي؟</summary><p>نعم، يمكن إعداد مسار الحجز وتأكيد الموعد وإرسال تذكيرات تلقائية وفق القنوات وأدوات الجدولة المرتبطة بحسابك.</p></details>
+      <details><summary>ماذا لو سأل العميل سؤالًا يحتاج تدخلًا بشريًا؟</summary><p>النظام يتعرف على الحالات الخاصة أو التي تتطلب موافقة، ويحوّل المحادثة فورًا لفريقك مع ملخص واضح لاهتمام العميل.</p></details>
+      <details><summary>هل يمكن ربط واتساب وإنستغرام وفيسبوك معًا؟</summary><p>نعم، حسب نوع الحساب وصلاحيات الربط المتاحة عبر مزود التكامل. نؤكد لك القنوات المتاحة بدقة قبل البدء.</p></details>
+      <details><summary>متى يكون النظام جاهزًا للتشغيل؟</summary><p>نلتزم بتجهيز وإطلاق النسخة المتفق عليها خلال 14 يومًا من استلام معلومات النشاط والصلاحيات اللازمة. وإذا كان هناك تكامل يعتمد على جهة خارجية، نوضح لك أثره وموعده قبل بدء التنفيذ.</p></details>
+      <details><summary>هل أحتاج لتغيير رقمي أو أدواتي الحالية؟</summary><p>غالبًا لا؛ نبني المسار ليعمل مع قنواتك الحالية وحساباتك المتاحة. وإذا احتجنا ربطًا إضافيًا نوضّحه لك قبل البدء دون أي مفاجآت.</p></details>
+      <details><summary>ماذا يشمل الدعم بعد الإطلاق؟</summary><p>يشمل 30 يومًا من المتابعة والدعم الفني باللغة العربية بعد التسليم، لمعالجة الأعطال والملاحظات المتعلقة بالنطاق المتفق عليه، ومساعدتك في فهم التشغيل وضبط الإعدادات الأساسية. وأي تطوير جديد أو إضافة خارج النطاق نناقشها معك بوضوح قبل تنفيذها.</p></details>
     </div>
   </section>
 
@@ -2099,27 +2087,6 @@ const AGENTLO_EMAIL = 'hello@agentlo.ai';
     return 'Launch (ترشيح مبدئي)';
   }
 
-  // تبديل أمثلة المحادثة حسب نوع النشاط.
-  const demoExamples = {
-    clinic: { channel: 'واتساب • عيادة', html: '<div class="bubble client">السلام عليكم، أبغى أحجز كشف أسنان، وهل فيه عرض تنظيف؟</div><div class="bubble bot">حياك الله. أقدر أسجل طلبك وأعرض الخيارات المتاحة بعد ربط جدول المواعيد.</div><div class="bubble client">أبغى أقرب موعد.</div><div class="bubble bot">أكيد. أرسل اسمك ورقم التواصل، وسنراجع التوفر لتأكيد الموعد.</div><div class="chat-action-card"><div><span class="act-title">✓ طلب موعد مسجل</span><span class="act-sub">التأكيد النهائي حسب تكامل الجدولة</span></div><span class="act-pill">طلب مبدئي</span></div>' },
-    store: { channel: 'واتساب • متجر', html: '<div class="bubble client">مرحباً، هل هذا المنتج متوفر؟ وهل توصلون إلى عدن؟</div><div class="bubble bot">أهلاً بك! المنتج متاح حسب المخزون. أقدر أساعدك بالمقاس واللون وأحسب خيارات التوصيل.</div><div class="bubble client">أبغى اللون الأسود، مقاس متوسط.</div><div class="bubble bot">تمام. أرسل اسمك والمنطقة ورقم التواصل لتجهيز تفاصيل الطلب ومراجعتها قبل التأكيد.</div><div class="chat-action-card"><div><span class="act-title">✓ بيانات الطلب جاهزة</span><span class="act-sub">المنتج • اللون • المقاس • منطقة التوصيل</span></div><span class="act-pill">طلب شراء</span></div>' },
-    salon: { channel: 'إنستغرام • صالون', html: '<div class="bubble client">هلا، كم سعر البديكير؟ وهل عندكم موعد اليوم؟</div><div class="bubble bot">يا هلا! يسعدنا خدمتك. أرسل لك تفاصيل الخدمة والسعر المعتمد، ونسجل طلب الموعد حسب الأوقات المتاحة.</div><div class="bubble client">بعد العصر يناسبني.</div><div class="bubble bot">تمام، ما الاسم ورقم التواصل؟ نتحقق من التوفر ونرجع لك بتأكيد الموعد.</div><div class="chat-action-card"><div><span class="act-title">✓ طلب موعد مسجل</span><span class="act-sub">الخدمة • الوقت المفضل • بيانات العميلة</span></div><span class="act-pill">طلب مبدئي</span></div>' },
-    restaurant: { channel: 'واتساب • مطعم', html: '<div class="bubble client">السلام عليكم، عندكم طاولة لأربعة أشخاص الليلة؟</div><div class="bubble bot">وعليكم السلام! يسعدنا استقبالكم. أقدر أسجل طلب الطاولة والوقت المفضل، ونتحقق من التوفر حسب نظام الحجوزات.</div><div class="bubble client">الساعة 8 مساءً.</div><div class="bubble bot">تم تسجيل طلبك المبدئي. أرسل الاسم ورقم التواصل لمراجعة التوفر وإبلاغك بالتأكيد.</div><div class="chat-action-card"><div><span class="act-title">✓ طلب طاولة مسجل</span><span class="act-sub">4 أشخاص • 8 مساءً • بانتظار التحقق</span></div><span class="act-pill">طلب مبدئي</span></div>' }
-  };
-  document.querySelectorAll('.demo-tab').forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var example = demoExamples[tab.getAttribute('data-demo')];
-      if (!example) return;
-      document.querySelectorAll('.demo-tab').forEach(function (item) {
-        var active = item === tab;
-        item.classList.toggle('is-active', active);
-        item.setAttribute('aria-pressed', String(active));
-      });
-      document.getElementById('demoChannel').textContent = example.channel;
-      document.getElementById('demoChat').innerHTML = example.html;
-    });
-  });
-
   // نموذج التشخيص يفتح محادثة واتساب بالبيانات المختارة.
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -2132,7 +2099,7 @@ const AGENTLO_EMAIL = 'hello@agentlo.ai';
     var selectedPkg = pkgInput.value || suggestPackage(vol, ch);
 
     var lines = [
-      'مرحباً Agentlo AI، أرسل لكم بيانات نشاطي لاقتراح الحل والباقة المناسبة:',
+      'مرحباً Agentlo AI، هذا تشخيصي السريع وأرغب في الحل والباقة والسعر المناسب:',
       '• الاسم/النشاط: ' + name,
       '• نوع النشاط: ' + biz,
       '• القناة الأساسية: ' + ch,
