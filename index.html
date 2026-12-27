@@ -1289,12 +1289,31 @@ section { padding: 72px 0; }
 }
 .conn-line {
   fill: none;
-  stroke: rgba(169, 156, 255, 0.45);
-  stroke-width: 1.75;
-  stroke-dasharray: 4 4;
+  stroke: rgba(104, 89, 237, 0.34);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-dasharray: none;
+}
+.conn-arc {
+  fill: none;
+  stroke: rgba(104, 89, 237, 0.24);
+  stroke-width: 1.2;
+  stroke-linecap: round;
 }
 .conn-dot {
-  fill: #a99cff;
+  fill: rgba(104, 89, 237, 0.65);
+}
+.conn-ring {
+  fill: none;
+  stroke: rgba(104, 89, 237, 0.16);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+@media (prefers-color-scheme: dark) {
+  .conn-line { stroke: rgba(184, 175, 255, 0.38); }
+  .conn-arc { stroke: rgba(184, 175, 255, 0.26); }
+  .conn-dot { fill: rgba(216, 210, 255, 0.85); }
+  .conn-ring { stroke: rgba(169, 156, 255, 0.20); }
 }
 
 .callout-badge {
@@ -1371,7 +1390,7 @@ section { padding: 72px 0; }
   .robot-aura {
     background: radial-gradient(circle, rgba(81, 70, 216, 0.14) 0%, rgba(130, 116, 245, 0.05) 55%, transparent 75%);
   }
-  .conn-line { stroke: rgba(81, 70, 216, 0.36); }
+  .conn-line { stroke: rgba(81, 70, 216, 0.52); }
   .conn-dot { fill: #5146d8; }
   .callout-badge {
     background: rgba(255, 255, 255, 0.94);
@@ -1391,60 +1410,64 @@ section { padding: 72px 0; }
   }
 }
 
-/* Mobile: true floating orbit around the robot (no full-width stacked bars) */
+/* Mobile: larger robot with clean orbital badges around it */
 @media (max-width: 900px) {
   .hero-stage {
-    min-height: 410px;
+    min-height: 455px;
     display: block;
-    padding: 46px 0 48px;
+    padding: 16px 0 24px;
+    margin: 22px auto 14px;
     overflow: visible;
   }
-  .stage-connectors,
+  .stage-connectors {
+    display: block !important;
+    opacity: 0.72;
+  }
   .callout-badge::after {
     display: none !important;
   }
   .robot-aura {
-    width: 230px;
-    height: 230px;
+    width: 225px;
+    height: 225px;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
   }
   .hero-stage .hero-logo {
     position: relative;
-    width: min(195px, 48vw) !important;
-    max-height: 225px !important;
-    margin: 56px auto !important;
+    width: min(215px, 54vw) !important;
+    max-height: 245px !important;
+    margin: 105px auto !important;
     display: block;
   }
   .callout-badge {
     position: absolute !important;
     width: auto !important;
-    max-width: 47vw !important;
-    gap: 6px !important;
-    padding: 7px 10px !important;
-    border-radius: 12px !important;
-    font-size: 11px !important;
-    line-height: 1.2 !important;
+    max-width: 44vw !important;
+    gap: 4px !important;
+    padding: 5px 8px !important;
+    border-radius: 10px !important;
+    font-size: 9.5px !important;
+    line-height: 1.15 !important;
     white-space: nowrap;
   }
   .cb-icon {
-    width: 21px !important;
-    height: 21px !important;
-    border-radius: 7px !important;
+    width: 16px !important;
+    height: 16px !important;
+    border-radius: 6px !important;
   }
   .cb-icon svg {
-    width: 12px !important;
-    height: 12px !important;
+    width: 9.5px !important;
+    height: 9.5px !important;
   }
-  /* 3 right / 3 left floating around the robot on mobile */
-  .cb-r1 { top: 6px;   right: 2px;  left: auto !important; bottom: auto !important; }
-  .cb-r2 { top: 50%;   right: 0px;  left: auto !important; bottom: auto !important; transform: translateY(-50%) !important; }
-  .cb-r3 { bottom: 6px; right: 2px; left: auto !important; top: auto !important; }
+  /* Balanced outer orbit around the larger robot */
+  .cb-r1 { top: 4px;     right: -4px; left: auto !important; bottom: auto !important; transform: none !important; }
+  .cb-r2 { top: 44%;    right: -18px; left: auto !important; bottom: auto !important; transform: translateY(-50%) !important; }
+  .cb-r3 { bottom: 4px;  right: -4px; left: auto !important; top: auto !important; transform: none !important; }
 
-  .cb-l1 { top: 6px;   left: 2px;   right: auto !important; bottom: auto !important; }
-  .cb-l2 { top: 50%;   left: 0px;   right: auto !important; bottom: auto !important; transform: translateY(-50%) !important; }
-  .cb-l3 { bottom: 6px; left: 2px;  right: auto !important; top: auto !important; }
+  .cb-l1 { top: 4px;     left: -4px;  right: auto !important; bottom: auto !important; transform: none !important; }
+  .cb-l2 { top: 58%;    left: -18px; right: auto !important; bottom: auto !important; transform: translateY(-50%) !important; }
+  .cb-l3 { bottom: 4px;  left: -4px;  right: auto !important; top: auto !important; transform: none !important; }
 }
 
 /* === Fix WhatsApp Floating Icon in Dark Mode (keep SVG crisp, no white box) === */
@@ -1503,26 +1526,7 @@ section { padding: 72px 0; }
       <a class="btn ghost" href="https://wa.me/967733558723" target="_blank" rel="noopener">تحدث مع فريقنا</a>
     </div>
     <div class="hero-stage" aria-label="قدرات Agentlo AI حول الروبوت">
-      <svg class="stage-connectors" viewBox="0 0 980 560" aria-hidden="true">
-        <!-- Subtle radial rays emanating from robot center (490, 290) -->
-        <path class="conn-line" d="M 555 215 Q 615 145 678 122" />
-        <circle class="conn-dot" cx="555" cy="215" r="4" />
-
-        <path class="conn-line" d="M 595 290 L 700 290" />
-        <circle class="conn-dot" cx="595" cy="290" r="4" />
-
-        <path class="conn-line" d="M 555 375 Q 615 445 678 468" />
-        <circle class="conn-dot" cx="555" cy="375" r="4" />
-
-        <path class="conn-line" d="M 425 215 Q 365 145 302 122" />
-        <circle class="conn-dot" cx="425" cy="215" r="4" />
-
-        <path class="conn-line" d="M 385 290 L 280 290" />
-        <circle class="conn-dot" cx="385" cy="290" r="4" />
-
-        <path class="conn-line" d="M 425 375 Q 365 445 302 468" />
-        <circle class="conn-dot" cx="425" cy="375" r="4" />
-      </svg>
+      <svg class="stage-connectors" id="stageConnectors" aria-hidden="true"></svg>
 
       <div class="robot-aura" aria-hidden="true"></div>
       <img class="hero-logo" src="images/agentlo-hero.png" alt="شعار Agentlo AI">
@@ -2121,5 +2125,92 @@ const AGENTLO_EMAIL = 'hello@agentlo.ai';
   <span>تواصل معنا</span>
 </a>
 
+<script>
+(function () {
+  var stage = document.querySelector('.hero-stage');
+  var svg = document.getElementById('stageConnectors');
+  var logo = stage ? stage.querySelector('.hero-logo') : null;
+  var badges = stage ? Array.prototype.slice.call(stage.querySelectorAll('.callout-badge')) : [];
+  if (!stage || !svg || !logo || !badges.length) return;
+
+  var ns = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs) {
+    var node = document.createElementNS(ns, tag);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    return node;
+  }
+
+  function drawConnectors() {
+    var sRect = stage.getBoundingClientRect();
+    if (!sRect.width || !sRect.height) return;
+    svg.setAttribute('viewBox', '0 0 ' + sRect.width + ' ' + sRect.height);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    var lRect = logo.getBoundingClientRect();
+    var cx = lRect.left + lRect.width / 2 - sRect.left;
+    var cy = lRect.top + lRect.height / 2 - sRect.top;
+    var isMobile = window.innerWidth <= 900;
+    var ringR = Math.max(38, Math.min(lRect.width, lRect.height) * (isMobile ? 0.56 : 0.54));
+
+    // Delicate orbital ring around robot
+    svg.appendChild(el('circle', {
+      'class': 'conn-ring',
+      cx: cx.toFixed(1),
+      cy: cy.toFixed(1),
+      r: ringR.toFixed(1)
+    }));
+
+    // Subtle outer orbital arc segments (left & right)
+    var arcR = ringR + (isMobile ? 16 : 26);
+    function arcPath(startDeg, endDeg) {
+      var sRad = startDeg * Math.PI / 180;
+      var eRad = endDeg * Math.PI / 180;
+      var x1 = cx + Math.cos(sRad) * arcR;
+      var y1 = cy + Math.sin(sRad) * arcR;
+      var x2 = cx + Math.cos(eRad) * arcR;
+      var y2 = cy + Math.sin(eRad) * arcR;
+      var largeArc = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+      return 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+             ' A ' + arcR.toFixed(1) + ' ' + arcR.toFixed(1) + ' 0 ' + largeArc + ' 1 ' +
+             x2.toFixed(1) + ' ' + y2.toFixed(1);
+    }
+    svg.appendChild(el('path', { 'class': 'conn-arc', d: arcPath(-58, 58) }));
+    svg.appendChild(el('path', { 'class': 'conn-arc', d: arcPath(122, 238) }));
+
+    // Clean, refined spokes that stop in the air with generous clearance from cards
+    var gap = isMobile ? 16 : 24;
+    badges.forEach(function (badge) {
+      var bRect = badge.getBoundingClientRect();
+      var isRight = (bRect.left + bRect.width / 2 - sRect.left) >= cx;
+
+      var edgeX = isRight ? (bRect.left - sRect.left) : (bRect.right - sRect.left);
+      var tx = isRight ? (edgeX - gap) : (edgeX + gap);
+      var ty = bRect.top + bRect.height / 2 - sRect.top;
+
+      // Anchor on orbital ring using angle toward badge center so spokes never cross robot
+      var angle = Math.atan2(ty - cy, tx - cx);
+      var sx = cx + Math.cos(angle) * ringR;
+      var sy = cy + Math.sin(angle) * ringR;
+
+      var midX = (sx + tx) * 0.5;
+      var d = 'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) +
+              ' Q ' + midX.toFixed(1) + ' ' + sy.toFixed(1) +
+              ', ' + tx.toFixed(1) + ' ' + ty.toFixed(1);
+
+      svg.appendChild(el('path', { 'class': 'conn-line', d: d }));
+      svg.appendChild(el('circle', { 'class': 'conn-dot', cx: sx.toFixed(1), cy: sy.toFixed(1), r: '2.3' }));
+    });
+  }
+
+  window.addEventListener('load', drawConnectors);
+  window.addEventListener('resize', drawConnectors);
+  logo.addEventListener('load', drawConnectors);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawConnectors);
+  }
+  setTimeout(drawConnectors, 120);
+  setTimeout(drawConnectors, 450);
+})();
+</script>
 </body>
 </html>
